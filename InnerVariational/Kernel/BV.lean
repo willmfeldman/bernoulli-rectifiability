@@ -22,6 +22,7 @@ import InnerVariational.Kernel.IBP
 import InnerVariational.Basic.SphereIntegral
 import InnerVariational.Registry.Sobolev
 import InnerVariational.Sobolev.LocalLipschitz
+import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-!
 # Lemma 3.3: the divergence estimate for `χ`
@@ -151,9 +152,9 @@ theorem exists_bound_smoothStep' (k : ℕ) : ∃ B, ∀ t, |smoothStep' k t| ≤
 
 theorem exists_lipschitzWith_smoothStep (k : ℕ) : ∃ L, LipschitzWith L (smoothStep k) := by
   obtain ⟨B, hB⟩ := exists_bound_smoothStep' k
-  refine ⟨Real.toNNReal B, lipschitzWith_of_nnnorm_deriv_le
+  refine ⟨Real.toNNReal B, lipschitzWith_of_nnNorm_deriv_le
     (fun t => (hasDerivAt_smoothStep k t).differentiableAt) fun t => ?_⟩
-  rw [(hasDerivAt_smoothStep k t).deriv, ← NNReal.coe_le_coe, coe_nnnorm, Real.coe_toNNReal',
+  rw [(hasDerivAt_smoothStep k t).deriv, ← NNReal.coe_le_coe, coe_nnNorm, Real.coe_toNNReal',
     Real.norm_eq_abs]
   exact (hB t).trans (le_max_left _ _)
 
@@ -501,7 +502,7 @@ theorem abs_setIntegral_divergence_le [NeZero n] (h : IsVariationalSolutionQ Ω 
       · rw [indicator_of_notMem (fun h' => by rw [h'.2] at h0; exact zero_ne_one h0.symm), h0,
           zero_mul]
       · rw [indicator_of_mem (show y ∈ Ω ∩ {y | χ y = 1} from ⟨hy, h1⟩), h1, one_mul]
-    · rw [indicator_of_notMem (fun h' => hy h'.1),
+    · rw [indicator_of_notMem (fun (h' : y ∈ Ω ∩ {y | χ y = 1}) => hy h'.1),
         divergence_eq_zero_of_notMem_tsupport (fun h' => hy (hbΩ (hφ.2.2 h'))), mul_zero]
   rw [e]
   exact h.chi_divergence_bound_iSup hQ hr hΩ hφ.isLipTestField

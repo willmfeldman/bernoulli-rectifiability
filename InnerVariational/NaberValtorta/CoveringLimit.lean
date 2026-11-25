@@ -140,7 +140,8 @@ theorem exists_null_cover (hn : 2 ≤ n) {CJ Nplus : ℝ} {ε : ℝ → ℝ}
       {x | x ∈ G m j ∧ maxFrequency (D m).S (D m).N x (2 * (r₀ * δ₂ ^ j)) < 1 + δ₁} with hB
   refine ⟨B, ?_, ?_, ?_⟩
   · refine countable_iUnion fun m => (Finset.range m).countable_toSet.biUnion fun j _ => ?_
-    exact ((G m j).countable_toSet.mono fun x hx => hx.1).image _
+    exact ((G m j).countable_toSet.mono (show {x | x ∈ G m j ∧ maxFrequency (D m).S (D m).N x
+      (2 * (r₀ * δ₂ ^ j)) < 1 + δ₁} ⊆ G m j from fun x hx => hx.1)).image _
   · intro p hp
     obtain ⟨m, hp⟩ := mem_iUnion.1 hp
     obtain ⟨j, hj, hp⟩ := mem_iUnion₂.1 hp

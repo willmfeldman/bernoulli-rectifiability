@@ -198,7 +198,8 @@ theorem aestronglyMeasurable_posIndicator {g : Rn n → ℝ} {U K : Set (Rn n)} 
     · rw [posIndicator_of_pos hpos, indicator_of_mem (show y ∈ U ∩ g ⁻¹' Ioi 0 from
         ⟨hKU hy, hpos⟩)]
       rfl
-    · rw [posIndicator_of_nonpos (not_lt.1 hpos), indicator_of_notMem fun h' => hpos h'.2]
+    · rw [posIndicator_of_nonpos (not_lt.1 hpos),
+        indicator_of_notMem fun (h' : y ∈ U ∩ g ⁻¹' Ioi 0) => hpos h'.2]
   exact (Measurable.aestronglyMeasurable (measurable_one.indicator
     (hg.isOpen_inter_preimage hU isOpen_Ioi).measurableSet)).congr hae
 
@@ -311,7 +312,8 @@ theorem eventually_exists_frontier_near' [NeZero n] (hn : 2 ≤ n)
         by_cases hpos : 0 < w j z
         · rw [posIndicator_of_pos hpos, indicator_of_mem (show z ∈ S from ⟨hz, hpos⟩)]
           simp
-        · rw [posIndicator_of_nonpos (not_lt.1 hpos), indicator_of_notMem fun h' => hpos h'.2]
+        · rw [posIndicator_of_nonpos (not_lt.1 hpos),
+            indicator_of_notMem fun (h' : z ∈ S) => hpos h'.2]
           simp
       calc c ≤ volume.real (ball (y j) (δ / 4) ∩ {z | 0 < w j z}) := h92
         _ = ∫ z in ball (y j) (δ / 4), |posIndicator (w j) z - posIndicator v z| := heq.symm

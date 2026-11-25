@@ -15,6 +15,10 @@ import Mathlib.Analysis.Calculus.Rademacher
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import GMTFoundations.Defs.Setup
 
 /-!
@@ -276,7 +280,7 @@ theorem setIntegral_annulus_mono {f : Rn n → ℝ} (hf : Continuous f) (hf0 : �
     {a b a' b' : ℝ} (ha : a ≤ a') (hb : b' ≤ b) :
     ∫ y in annulus a' b', f y ≤ ∫ y in annulus a b, f y :=
   setIntegral_mono_set (integrableOn_of_continuous hf (isBounded_annulus a b))
-    (Eventually.of_forall hf0) (annulus_subset_annulus ha hb).eventuallyLE
+    (Eventually.of_forall hf0) (annulus_subset_annulus ha hb).eventuallySubset
 
 /-! ### Lipschitz functions: gradient bounds and derivatives along lines and rays -/
 
@@ -460,7 +464,7 @@ theorem setIntegral_sq_exp_mul_comp_add_sub_le (hu : LipschitzWith L u) (a : ℝ
     have hl : LipschitzWith ‖x‖₊ (fun s : ℝ => y + s • x) :=
       LipschitzWith.of_dist_le_mul fun s t => by
         rw [dist_eq_norm, dist_eq_norm, add_sub_add_left_eq_sub, ← sub_smul, norm_smul,
-          mul_comm, coe_nnnorm]
+          mul_comm, coe_nnNorm]
     have hAC : AbsolutelyContinuousOnInterval
         (fun s => Real.exp (a * s) * u (y + s • x)) 0 1 :=
       ((by fun_prop : ContDiff ℝ 1 fun s : ℝ => Real.exp (a * s)).contDiffOn
@@ -545,7 +549,7 @@ theorem setIntegral_sq_rpow_mul_comp_smul_sub_le (hu : LipschitzWith L u) {N T :
   · filter_upwards [LipschitzWith.ae_ae_hasDerivAt_smul hu] with y hy hyE
     have hl : LipschitzWith ‖y‖₊ (fun s : ℝ => s • y) :=
       LipschitzWith.of_dist_le_mul fun s t => by
-        rw [dist_eq_norm, dist_eq_norm, ← sub_smul, norm_smul, mul_comm, coe_nnnorm]
+        rw [dist_eq_norm, dist_eq_norm, ← sub_smul, norm_smul, mul_comm, coe_nnNorm]
     have hpow : ContDiffOn ℝ 1 (fun s : ℝ => s ^ (-N)) (uIcc 1 T) := fun s hs => by
       rw [uIcc_of_le hT] at hs
       exact (Real.contDiffAt_rpow_const_of_ne (by linarith [hs.1] : s ≠ 0)).contDiffWithinAt

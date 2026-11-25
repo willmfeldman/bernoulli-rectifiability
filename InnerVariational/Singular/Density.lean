@@ -173,7 +173,7 @@ theorem alphaN_pos [NeZero n] : 0 < alphaN n := by
     have : (sphereMeasure n).IsOpenPosMeasure := by unfold sphereMeasure; infer_instance
     rw [sphereIntegral, one_pow, one_mul]
     set e : sphere (0 : Rn n) 1 := ⟨EuclideanSpace.single 0 1, by simp⟩
-    refine integral_pos_of_integrable_nonneg_nonzero (x := e)
+    refine integral_pos_of_integrable_nonneg_ne_zero (x := e)
       (hc.comp (continuous_add_smul_sphere 0 1)) (hc.sphereIntegrable 0 1)
       (fun ω => sq_nonneg _) ?_
     simp [e]

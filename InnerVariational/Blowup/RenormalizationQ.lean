@@ -177,7 +177,7 @@ theorem integral_annulus_euler_le (l : ℝ) :
   simp only [sub_zero] at hint
   refine setIntegral_mono_set (hint.mono_set sdiff_subset)
     (Eventually.of_forall fun y => sq_nonneg _) ?_
-  exact (sdiff_subset_sdiff_right ball_subset_closedBall).eventuallyLE
+  exact (sdiff_subset_sdiff_right ball_subset_closedBall).eventuallySubset
 
 /-- **Mass lower bound on `A`** (from Lemma 4.3): if `Ñ_0(u; 1) ≤ N₊` with `N₊ > 1`, then
 `(1/4) (3/4)^{n+1} H_0(u; 1) / C(N₊) ≤ ∫_A u²`. -/
@@ -206,7 +206,7 @@ theorem mul_heightH_le_integral_annulus_sq {Np : ℝ} (hNp : 1 < Np)
   norm_num at key ⊢
   refine key.trans (setIntegral_mono_set ?_ (Eventually.of_forall fun y => sq_nonneg _) ?_)
   · exact (h.integrableOn_sq_of_closedBall hΩ1).mono_set sdiff_subset
-  · refine (sdiff_subset_sdiff_right fun y hy => ?_).eventuallyLE
+  · refine (sdiff_subset_sdiff_right fun y hy => ?_).eventuallySubset
     rw [mem_closedBall_zero_iff] at hy
     rw [mem_ball_zero_iff]
     linarith

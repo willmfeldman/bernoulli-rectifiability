@@ -135,7 +135,7 @@ lemma lipschitzWith_add_mul {w ψ : EuclideanSpace ℝ (Fin n) → ℝ} {L K : �
     (hw : LipschitzWith L w) (hψ : LipschitzWith K ψ) (t : ℝ) :
     LipschitzWith (L + ‖t‖₊ * K) fun y => w y + t * ψ y :=
   LipschitzWith.of_dist_le_mul fun x y => by
-    rw [Real.dist_eq, NNReal.coe_add, NNReal.coe_mul, coe_nnnorm, Real.norm_eq_abs]
+    rw [Real.dist_eq, NNReal.coe_add, NNReal.coe_mul, coe_nnNorm, Real.norm_eq_abs]
     have h1 := hw.dist_le_mul x y
     have h2 := hψ.dist_le_mul x y
     rw [Real.dist_eq] at h1 h2

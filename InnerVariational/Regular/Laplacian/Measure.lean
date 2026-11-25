@@ -239,7 +239,7 @@ theorem hasLocallyFinitePerimeter_inter_pos [NeZero n] (hn : 2 ≤ n)
   · have hset : (ball x r ∩ (Ω ∩ {y | 0 < u y}) : Set (Rn n)) =ᵐ[volume]
         (ball x r ∩ (Ω ∩ {y | χ y = 1}) : Set (Rn n)) := by
       filter_upwards [(ae_restrict_iff' measurableSet_ball).1 hae] with y hy
-      refine propext ⟨fun hy' => ⟨hy'.1, hy'.2.1, ?_⟩, fun hy' => ⟨hy'.1, hy'.2.1, ?_⟩⟩
+      refine ⟨fun hy' => ⟨hy'.1, hy'.2.1, ?_⟩, fun hy' => ⟨hy'.1, hy'.2.1, ?_⟩⟩
       · rw [mem_ofPred_eq, hy hy'.1, posIndicator_of_pos hy'.2.2]
       · have h1 := hy'.2.2
         rw [mem_ofPred_eq, hy hy'.1] at h1

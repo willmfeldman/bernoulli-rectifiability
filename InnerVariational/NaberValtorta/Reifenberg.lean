@@ -196,10 +196,10 @@ theorem hausdorffN_eq_mul_preimage_affine {p : Rn n} {σ : ℝ} (hσ : 0 < σ) (
       Measure.hausdorffMeasure (k : ℝ) A :=
     (IsometryEquiv.addLeft p).hausdorffMeasure_preimage _ A
   have hc : ENNReal.ofReal (σ ^ k) * ((‖σ⁻¹‖₊ ^ (k : ℝ) : ℝ≥0) : ℝ≥0∞) = 1 := by
-    rw [NNReal.rpow_natCast, ← nnnorm_pow, ← enorm_eq_nnnorm, ← ofReal_norm,
+    rw [NNReal.rpow_natCast, ← nnNorm_pow, ← eNorm_eq_nnNorm, ← ofReal_norm,
       Real.norm_of_nonneg (by positivity), ← ENNReal.ofReal_mul (by positivity), ← mul_pow,
       mul_inv_cancel₀ hσ.ne', one_pow, ENNReal.ofReal_one]
-  simp only [hausdorffN, Measure.smul_apply, smul_eq_mul]
+  simp only [hausdorffN, smul_apply, smul_eq_mul]
   rw [hpre, Measure.hausdorffMeasure_smul₀ (Nat.cast_nonneg k) (inv_ne_zero hσ.ne'), htr,
     ENNReal.smul_def, smul_eq_mul]
   rw [mul_left_comm, ← mul_assoc (ENNReal.ofReal (σ ^ k)), hc, one_mul]
@@ -244,7 +244,7 @@ theorem rectifiable_reifenberg_ball (hn : 2 ≤ n) (C : ℝ) :
   set S' := T ⁻¹' S with hS'
   have hμ : ℋ.restrict S = c • (ℋ.restrict S').map T := by
     ext A hA
-    rw [Measure.smul_apply, Measure.map_apply hTe.measurable hA, Measure.restrict_apply hA,
+    rw [smul_apply, Measure.map_apply hTe.measurable hA, Measure.restrict_apply hA,
       Measure.restrict_apply (hTe.measurable hA), smul_eq_mul, hscale (A ∩ S), preimage_inter]
   have hgen : ∀ (y' : Rn n) (τ' : ℝ) (f : Rn n → ℝ≥0∞),
       ∫⁻ z in ball (T y') (σ * τ'), f z ∂(ℋ.restrict S) =

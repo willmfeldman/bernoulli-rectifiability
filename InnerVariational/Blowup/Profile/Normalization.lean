@@ -165,7 +165,7 @@ theorem exists_subseq_tendsto_profile (hn : 2 ≤ n) (v : ℕ → Rn n → ℝ) 
     intro k
     calc ∫ y in A, ‖gradient (v k) y‖ ^ 2 ≤ ∫ y in B, ‖gradient (v k) y‖ ^ 2 :=
           setIntegral_mono_set (MemLp.integrable_norm_sq (hgB k))
-            (Eventually.of_forall fun y => by positivity) hAB.eventuallyLE
+            (Eventually.of_forall fun y => by positivity) hAB.eventuallySubset
       _ ≤ ∫ y in B, (v k y ^ 2 + ‖gradient (v k) y‖ ^ 2) := by
           have hi : IntegrableOn (fun y => v k y ^ 2 + ‖gradient (v k) y‖ ^ 2) B :=
             (hvB k).integrable_sq.add (MemLp.integrable_norm_sq (hgB k))
@@ -179,7 +179,7 @@ theorem exists_subseq_tendsto_profile (hn : 2 ≤ n) (v : ℕ → Rn n → ℝ) 
     refine squeeze_zero (fun k => setIntegral_nonneg hAm fun y _ => sq_nonneg _)
       (fun k => ?_) hconv
     exact setIntegral_mono_set ((hvB _).sub hFB).integrable_sq
-      (Eventually.of_forall fun y => sq_nonneg _) hAB.eventuallyLE
+      (Eventually.of_forall fun y => sq_nonneg _) hAB.eventuallySubset
   /- Step (a) with `N = 1`: the explicit form of the limit. -/
   have hWA : GMTFoundations.HasWeakGradient A F G := HasWeakGradient.mono hWB hAB
   obtain ⟨βp, βm, hβ⟩ := exists_ae_eq_explicit_form (r₁ := 1 / 2) (r₂ := 1) (by norm_num) hWA
@@ -330,7 +330,7 @@ theorem exists_subseq_tendsto_profile (hn : 2 ≤ n) (v : ℕ → Rn n → ℝ) 
           setIntegral_congr_fun hA'm fun y hy => by rw [hηA' y hy, mul_one]
       _ ≤ ∫ y in A, ‖gradient (v (θ k)) y - G y‖ ^ 2 * η y :=
           setIntegral_mono_set i (Eventually.of_forall fun y => mul_nonneg (sq_nonneg _) (hη0 y))
-            hA'A.eventuallyLE
+            hA'A.eventuallySubset
   /- Step (e): `β₊ = β₋`. -/
   obtain ⟨φ, hφs, hφc, hφA', hjump⟩ := exists_jump_testFunction hn hν₀
   have hKA : tsupport φ ⊆ A := hφA'.trans hA'A
@@ -424,7 +424,7 @@ theorem exists_subseq_tendsto_profile (hn : 2 ≤ n) (v : ℕ → Rn n → ℝ) 
       hconv
     simp only [Real.norm_eq_abs, sq_abs]
     exact setIntegral_mono_set ((hvB _).sub hFB).integrable_sq
-      (Eventually.of_forall fun y => sq_nonneg _) hA'B.eventuallyLE
+      (Eventually.of_forall fun y => sq_nonneg _) hA'B.eventuallySubset
   have hR1 := tendsto_integral_norm_sub_sq_of_tendsto_of_tendsto (μ := volume.restrict A')
     (f := fun k => v (θ k)) (g := F) (h := fun k y => α * absProfile (ν (θ k)) 0 y)
     (fun k => hvA' _) hFA' hprof hR1a (by simpa only [Real.norm_eq_abs, sq_abs] using hR1b)

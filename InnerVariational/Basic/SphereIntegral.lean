@@ -19,6 +19,9 @@ import Mathlib.Tactic.Monotonicity.Lemmas
 import GMTFoundations.GMT.Polar
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.MeasureTheory.Group.Integral
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.FDeriv.Measurable
 public import GMTFoundations.Defs.Setup
 
 /-!

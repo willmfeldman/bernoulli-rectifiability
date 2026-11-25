@@ -158,7 +158,7 @@ theorem eq_zero_of_integral_inner_rpow_mul_fderiv_eq_zero {U : Set (Rn n)} (hU :
       b.one_of_mem_closedBall (mem_closedBall_self (by simp only [b]; positivity))
     rw [hb, mul_one]
     exact (Real.rpow_pos_of_pos (hUν x₀ hx₀) _).ne'
-  have hpos := hg.integral_pos_of_hasCompactSupport_nonneg_nonzero (μ := volume) hgs hgnn hgx₀
+  have hpos := hg.integral_pos_of_hasCompactSupport_nonneg_ne_zero (μ := volume) hgs hgnn hgx₀
   exact (mul_eq_zero.1 hsplit.symm).resolve_right hpos.ne'
 
 /-- **Theorem 5.3, step (c), conclusion** (equation (5.15) and the sentence after it). If

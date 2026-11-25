@@ -164,7 +164,7 @@ theorem tendsto_annulus_mul (hr₀ : 0 < r₀) (hHpos : ∀ s ∈ Ioo 0 r₀, 0 
         (Eventually.of_forall fun y => norm_sub_smul_sq_le _ _ _ _)
     have hQ : ∫ y in A, ‖q y‖ ^ 2 ≤ M * ρ ^ m :=
       (setIntegral_mono_set (hqint.mono_set (ball_subset_ball (by linarith)))
-        (Eventually.of_forall fun _ => sq_nonneg _) hAρ.eventuallyLE).trans (hq ρ hρ0)
+        (Eventually.of_forall fun _ => sq_nonneg _) hAρ.eventuallySubset).trans (hq ρ hρ0)
     have hkk : (k - k') ^ 2 = α ^ 2 * H r * (√(H ρ / H r) - 1) ^ 2 := by
       have hs : √(H ρ / H r) * √(H r) = √(H ρ) := by
         rw [← Real.sqrt_mul (div_nonneg hHc.le hH.le), div_mul_cancel₀ _ hH.ne']

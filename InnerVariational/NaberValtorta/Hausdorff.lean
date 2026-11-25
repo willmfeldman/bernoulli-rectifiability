@@ -79,7 +79,7 @@ theorem hausdorffN_le_of_cover {d : ℕ} {A : Set (Rn n)} {K : ℝ} (F : ℕ →
     (hK : ∀ m, ((F m).card : ℝ) * (2 * a m) ^ d ≤ K) :
     hausdorffN n d A ≤ ENNReal.ofReal (unitBallVolume d / 2 ^ d * K) := by
   have hω := (unitBallVolume_pos d).le
-  rw [hausdorffN, Measure.smul_apply, smul_eq_mul, ENNReal.ofReal_mul (by positivity)]
+  rw [hausdorffN, smul_apply, smul_eq_mul, ENNReal.ofReal_mul (by positivity)]
   exact mul_le_mul_right (hausdorffMeasure_le_of_cover F a ha ha0 hcov hK) _
 
 /-- **Minkowski ⇒ Hausdorff.** If `A ⊆ B̄_ρ(z)` and `|B_s(A)| ≤ K s` for `0 < s ≤ s₀`, then

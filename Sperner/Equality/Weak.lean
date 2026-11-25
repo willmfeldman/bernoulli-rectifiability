@@ -12,6 +12,7 @@ import Mathlib.MeasureTheory.Integral.Gamma
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.Analysis.Normed.Affine.Convex
 import Mathlib.Analysis.Calculus.Rademacher
+import Mathlib.Analysis.Calculus.ParametricIntegral
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 
 /-!

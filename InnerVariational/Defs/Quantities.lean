@@ -8,6 +8,7 @@ module
 public import InnerVariational.Defs.VariationalSolution
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import GMTFoundations.Defs.Setup
 
 /-!

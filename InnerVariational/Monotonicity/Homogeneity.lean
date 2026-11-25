@@ -323,8 +323,8 @@ theorem inner_gradient_eq_of_tendsto_integral_annulus [NeZero n] {C : ℝ≥0} {
   have hcont : ContinuousOn F₀ P := by
     have hgrad : ContinuousOn (gradient w₀) (ball (0 : Rn n) ρ ∩ {z | 0 < w₀ z}) :=
       Kernel.continuousOn_gradient h0.isOpen_pos (h0.contDiffOn.of_le (by norm_num))
-    exact (h0.continuousOn.mono fun z hz => hz.1.1).sub
-      ((hgrad.mono fun z hz => hz.1).inner continuousOn_id)
+    exact (h0.continuousOn.mono fun z (hz : z ∈ P) => hz.1.1).sub
+      ((hgrad.mono fun z (hz : z ∈ P) => hz.1).inner continuousOn_id)
   have heq := Measure.eqOn_open_of_ae_eq (ae_restrict_of_ae_restrict_of_subset hPA hae) hPo
     hcont continuousOn_const hyP
   simp only [hF₀def, Pi.zero_apply, sub_eq_zero] at heq

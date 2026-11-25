@@ -55,7 +55,7 @@ namespace InnerVariational
 section GramSchmidt
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-variable {ι : Type*} [LinearOrder ι] [LocallyFiniteOrderBot ι] [WellFoundedLT ι]
+variable {ι : Type*} [LinearOrder ι] [LocallyFiniteOrderBot ι]
 
 theorem gramSchmidtNormed_eq_smul (v : ι → E) (i : ι) :
     gramSchmidtNormed ℝ v i = ‖gramSchmidt ℝ v i‖⁻¹ • gramSchmidt ℝ v i := by

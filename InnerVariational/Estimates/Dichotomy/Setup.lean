@@ -365,7 +365,7 @@ theorem exists_tangential_bound (n : ℕ) [NeZero n] (Np : ℝ) {δ : ℝ} (hδ 
     refine setIntegral_mono_set
       (integrableOn_sq_inner_gradient_sub_mul_of_lipschitzOnWith hlip
         (measurableSet_ball.diff measurableSet_ball) (hannU hy) _ l)
-      (Eventually.of_forall fun z => sq_nonneg _) (hAann hy).eventuallyLE
+      (Eventually.of_forall fun z => sq_nonneg _) (hAann hy).eventuallySubset
   -- pointwise bound
   set G : Rn n → ℝ := fun z => m ^ 2 * B ^ 2 * ∑ i, (2 * F a₀ z + 2 * F (a i) z) with hG
   have hpt : ∀ z, ‖gradient u z - ⟪gradient u z, ν⟫ • ν‖ ^ 2 ≤ G z := by

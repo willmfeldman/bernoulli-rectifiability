@@ -7,10 +7,10 @@ public import Mathlib
 
 -- from Vocabulary.lean
 /-!
-# Trusted statements: the Main Theorem and the identification of `χ` and of `Δu`
+# Trusted statements: the numbered results of the paper
 
-This file imports Mathlib only. It is the complete trusted surface of the `main-theorem`
-challenge: `Challenge.lean` and `Solution.lean` both state the four claims below.
+This file imports Mathlib only. It is the complete trusted surface of the `paper-results`
+challenge: `Challenge.lean` and `Solution.lean` both state the claims below.
 
 ## Source
 
@@ -22,8 +22,15 @@ DOI 10.1002/cpa.22226, arXiv:2306.10131. Numbers refer to arXiv version 2 (`[K�
 * `ChiIdentificationClaim`: [K–W, Theorem 8.6], `χ = χ_{u>0}` unless `u ≡ 0`.
 * `LaplacianMeasureClaim`: [K–W, Theorem 8.7], rectifiability of the free boundary and the formula
   for `Δu`.
-* `ModelCasesClaim`: a non-vacuity check, not a theorem of the paper (see "Non-vacuity check"
-  below).
+* `SigmaHMainClaim`: [K–W, Theorem 7.2] (1)–(2), the Minkowski-content (neighbourhood volume),
+  Hausdorff-measure and rectifiability bounds for `Σ^H`, proved by a Naber–Valtorta covering
+  argument.
+* `SigmaHFrequencyClaim`: [K–W, Theorem 7.2] (3), `N_x(u; 0+) = 1` at `ℋ^{n-1}`-a.e. `x ∈ Σ^H`.
+* `ClassicalCompactnessClaim`: [K–W, Theorem 9.3], which is [K–W, Theorem 1.3] of the introduction:
+  limits of uniformly Lipschitz classical solutions of the one-phase Bernoulli problem are
+  variational solutions, with Hausdorff and `L¹_loc` convergence of the free boundaries and
+  positivity sets, the bound `α(n) √(H_x(u; 0+)) ≤ 1` on `Σ^H`, and the conclusions of
+  [K–W, Theorem 8.7].
 
 ## Vocabulary
 
@@ -37,13 +44,21 @@ the definitions and the conclusions.
 * `divergence ξ x = tr Dξ(x)`, from Mathlib's Fréchet derivative `fderiv`. `gradient u x` is
   Mathlib's gradient. At points of non-differentiability both are `0` by Mathlib's convention;
   for the Lipschitz functions and fields below this is a Lebesgue-null set (Rademacher).
+* `IsClassicalSolution Ω u`: classical solutions of the one-phase Bernoulli problem
+  [K–W, Definition 9.1] (see its docstring).
 * `IsVariationalSolution Ω C_V u χ`: the definition of [K–W, §3.2], written out in full
   (see its docstring), including the domain-variation identity.
 * `heightH`, `energyD`, `monotonicityM`: the quantities `H_x(u; r)`, `D_x(u; r)`,
   `M_x(u; r) = D_x(u; r) − H_x(u; r)` of [K–W, §3.3]. Sphere integrals are integrals over
   `sphere x r` against `ℋ^{n-1}`.
+* `frequencyN`: the frequency `N_x(u; r) = (D_x(u; r) − |B₁|) / H_x(u; r)` of [K–W, §4]. Where
+  `H_x(u; r) = 0` the paper sets `N_x(u; r) = −∞`; here the value is `0` (Lean's `x / 0 = 0`).
+  This does not matter below: at points of `Σ^H`, `H_x(u; r) > 0` for every `r > 0` with
+  `B̄_r(x) ⊆ Ω` (`u ≥ 0` is subharmonic and positive somewhere near `x`), and the bound `N₊` in the
+  hypotheses of Theorem 7.2 is arbitrary.
 * `sigmaH Ω u χ`: the set of highest density
-  `Σ^H = {x ∈ Ω : x ∈ closure {u > 0}, M_x(u; 0+) ≥ |B₁|}` of [K–W, §6].
+  `Σ^H = {x ∈ Ω : x ∈ closure {u > 0}, M_x(u; 0+) ≥ |B₁|}` of [K–W, §6], and
+  `sigmaHr Ω u χ t = Σ^H_t = {x ∈ Ω : B_t(x) ⋐ Ω, x ∈ closure {u > 0}, M_x(u; t) ≥ |B₁|}`.
 * `heightHZero u x = H_x(u; 0+)`, the limit of `H_x(u; r)` as `r → 0+`.
 * `alphaN n = α(n) = (∫_{∂B₁} y_n² dℋ^{n-1})^{-1/2}` [K–W, §8.2].
 * `IsCountablyRectifiable n k S`: up to an `ℋ^k`-null set, `S` is covered by countably many
@@ -53,8 +68,8 @@ the definitions and the conclusions.
 * `laplacianMeasure Ω u χ = ℋ^{n-1}⌊∂*{u>0} + 2 α(n) √(H_x(u; 0+)) ℋ^{n-1}⌊Σ^H`, and
   `HasDistribLaplacianOn Ω u μ`: `Δu = μ` in `Ω` in the sense of distributions, with `μ` a
   Radon measure on `Ω`.
-* `halfPlaneSolution n = (y_n)⁺` and `twoPlaneSolution n = |y_n|`: the model solutions of the
-  non-vacuity check.
+* The `s`-neighbourhood `B_s(A)` of a set `A` is Mathlib's `thickening s A`; locally uniform
+  convergence in `B₁` is Mathlib's `TendstoLocallyUniformlyOn`.
 
 "For `ℋ^{n-1}`-a.e. `x ∈ A`, `P x`" is written `ℋ^{n-1} {x ∈ A | ¬ P x} = 0`: the exceptional set
 is `ℋ^{n-1}`-null as an outer measure, so no measurability of `A` is needed.
@@ -62,6 +77,8 @@ is `ℋ^{n-1}`-null as an outer measure, so no measurability of `A` is needed.
 depends only on `u` on `Ω`.
 
 ## Differences from the printed paper
+
+### Theorems 1.2, 8.6 and 8.7
 
 * [K–W, Theorem 1.2 (iii)] is printed with a set `Σ_**` and with
   `H_x(u; 0+) = lim r^{-2} ⨍_{∂B_r(x)} u²` (an average). The body of the paper, [K–W, Theorem 8.7],
@@ -81,20 +98,55 @@ depends only on `u` on `Ω`.
   the density of the Laplacian measure is not a junk value; and `{u > 0}` has locally finite
   perimeter in `Ω` (a Gauss–Green pair exists), so that `∂*{u > 0}` is not vacuous.
 
-## Non-vacuity check
+### Theorem 7.2
 
-`ModelCasesClaim` is a sanity check, not a theorem of the paper (see the docstring of
-`challenge_model_cases` in `Challenge.lean`). Its model solutions are the one-dimensional examples
-of [K–W, §3.1], extended to `ℝⁿ` (`n ≥ 1`): the half-plane solution `u = (y_n)⁺`, the blow-up at
-regular free boundary points, with `M_0(u; 0+) = |B₁| / 2`, so `0 ∉ Σ^H`; and the two-plane
-solution `u = |y_n|`, a "multiplicity 2" point, with `M_0(u; 0+) = |B₁|`, so `0 ∈ Σ^H`. In both
-`χ = χ_{u>0}` and `C_V = 1`.
+[K–W, Theorem 7.2] reads: "Let `(u, χ)` be a variational solution on `B₁`, with `0 ∈ Σ^H_t` for
+some `t ∈ [0, 1]` and `N_0(u; 1) ≤ N₊`. Then there is `C = C(N₊, n)` such that (1) for every
+`s ≥ t`, `|B_s(Σ^H_t ∩ B_{1/100}(x))| ≤ C s`; (2) if `t = 0`, then
+`ℋ^{n-1}(Σ^H ∩ B_{1/100}(x)) ≤ C` and `Σ^H ∩ B_{1/100}` is countably `ℋ^{n-1}`-rectifiable;
+(3) `N_x(u; 0+) = 1` at `ℋ^{n-1}`-a.e. `x ∈ Σ^H`." The claims differ as follows.
+
+* In (1)–(2) the solution is assumed on an open set `Ω ⊇ B̄₁`, not only on `B₁`, while `Σ^H` and
+  `Σ^H_t` are still taken relative to `B₁`. The hypothesis `N_0(u; 1) ≤ N₊` involves
+  `∫_{∂B₁} u²`, which a solution on the open ball `B₁` does not constrain; if the values on `∂B₁`
+  are prescribed independently, the bound can fail. For example, for `n = 2`, take
+  `u = |Re z^k|` in `B₁`, `χ ≡ 1`, and `u ≡ c` on `∂B₁`:
+  then `N_0(u; 1) ≤ 1` once `c` is large (depending on `k`), while `Σ^H ∩ B_{1/100}` contains the
+  `k` lines `{Re z^k = 0}` near `0`, so `ℋ¹(Σ^H ∩ B_{1/100}) ≥ 2k / 100` is unbounded in `k`.
+* `B_{1/100}(x)` (with `x` unbound) is read as `B_{1/100}`, centred at `0`.
+* (1) is stated for `t ≤ s ≤ 1`; only small scales are used, and for large `s` the left side
+  grows like `sⁿ`.
+* The case `t = 0` is stated with `Σ^H` (`Σ^H_0` is read as `Σ^H`), and there the
+  neighbourhood bound is claimed for all `0 < s ≤ 1`. The case `t = 1` is vacuous
+  (`Σ^H_1` needs `B₁ ⋐ B₁`), so `t ∈ (0, 1)` in effect.
+* (3) is stated, as in the paper, for a solution on `B₁`; `N_x(u; 0+) = 1` is the convergence
+  `N_x(u; r) → 1` as `r → 0+`.
+
+### Theorem 9.3 (= Theorem 1.3)
+
+* [K–W, Theorem 9.3] prints the hypothesis `sup_k ‖∇u_k‖_{C^{0,1}(B₁)} < ∞`, which would be a
+  `C^{1,1}` bound. The intended hypothesis, as in [K–W, Theorem 1.3], is
+  `sup_k ‖u_k‖_{C^{0,1}(B₁)} < ∞`; it is stated as `|u_k| ≤ C` on `B₁` and `u_k` `C`-Lipschitz on
+  `B₁`, with one constant `C`.
+* "`(u, χ_{u>0})` is a variational solution" is stated on `B₁` with the constant `C_V = C` of the
+  hypothesis; the limit `u` is also `C`-Lipschitz on `B₁`.
+* [K–W, Theorem 1.3] is printed with `Σ_**` and with an averaged `H_x(u; 0+)`; the claim uses the
+  form of [K–W, Theorem 9.3], with `Σ^H` and the unaveraged `H` of §3.3, for which `α(n)` is
+  normalized (see Theorem 1.2 above).
+* "`∂{u_k > 0} → ∂{u > 0}` locally in `B₁` in the Hausdorff topology" is stated as: for every
+  compact `K ⊆ B₁` and `ε > 0`, eventually every point of `K ∩ ∂{u > 0}` is within `ε` of
+  `B₁ ∩ ∂{u_k > 0}`, and every point of `K ∩ ∂{u_k > 0}` is within `ε` of `B₁ ∩ ∂{u > 0}`.
+  "`χ_{u_k>0} → χ_{u>0}` in `L¹_loc(B₁)`" is `∫_K |χ_{u_k>0} − χ_{u>0}| → 0` for every compact
+  `K ⊆ B₁`.
+* The claim adds that `H_x(u; r) → H_x(u; 0+)` as `r → 0+` at every `x ∈ Σ^H`, so that
+  `H_x(u; 0+)` is not a junk value.
+
 -/
 
 
 noncomputable section
 
-open MeasureTheory Metric Set Filter Topology Laplacian
+open MeasureTheory Metric Set Filter Topology Laplacian InnerProductSpace
 open scoped NNReal ENNReal RealInnerProductSpace
 
 namespace KWChallenge
@@ -125,6 +177,35 @@ def IsTestFunction {n : ℕ} (Ω : Set (Rn n)) (φ : Rn n → ℝ) : Prop :=
 /-- The characteristic function `χ_{u>0}` of the positivity set of `u`. -/
 def posIndicator {n : ℕ} (u : Rn n → ℝ) : Rn n → ℝ :=
   {x | 0 < u x}.indicator 1
+
+/-- **Classical solutions** of the one-phase Bernoulli problem [K–W, Definition 9.1]. On the open
+set `Ω`, `u : Ω → [0, ∞)` is Lipschitz and harmonic in `{u > 0}`, the free boundary `∂{u > 0}` is
+locally a smooth hypersurface, and at each free boundary point `x`, for each unit normal `ν` to
+`∂{u > 0}` at `x` pointing into `{u > 0}` (`u(x + tν) > 0` for small `t > 0`),
+`(u(x + tν) − u(x)) / t → 1` as `t → 0+`.
+
+Encoding: "`∂{u > 0}` is locally the graph of a smooth function" is stated as "near `x`,
+`∂{u > 0}` is the zero set of a smooth `F` with `∇F(x) ≠ 0`"; the two are equivalent by the
+implicit function theorem. The unit normals at `x` are then `±∇F(x) / |∇F(x)|`, independent of
+`F`. "Harmonic in `{u > 0}`" is Mathlib's `HarmonicAt` (`C²` near the point, with vanishing
+Laplacian nearby) at each point of `Ω ∩ {u > 0}`. -/
+structure IsClassicalSolution {n : ℕ} (Ω : Set (Rn n)) (u : Rn n → ℝ) : Prop where
+  /-- `Ω` is open. -/
+  isOpen : IsOpen Ω
+  /-- `u` is Lipschitz on `Ω`. -/
+  lipschitzOnWith : ∃ L, LipschitzOnWith L u Ω
+  /-- `u ≥ 0` on `Ω`. -/
+  nonneg : ∀ x ∈ Ω, 0 ≤ u x
+  /-- `u` is harmonic on `Ω ∩ {u > 0}`. -/
+  harmonicAt : ∀ x ∈ Ω, 0 < u x → HarmonicAt u x
+  /-- Smooth free boundary, and the free boundary condition along each inward unit normal. -/
+  free_boundary : ∀ x ∈ Ω ∩ frontier {y | 0 < u y}, ∃ r, 0 < r ∧ ∃ F : Rn n → ℝ,
+    ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) F ∧ gradient F x ≠ 0 ∧
+    ball x r ∩ frontier {y | 0 < u y} = ball x r ∩ {y | F y = 0} ∧
+    ∀ s : ℝ, (s = 1 ∨ s = -1) →
+      (∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < u (x + t • (s * ‖gradient F x‖⁻¹) • gradient F x)) →
+      Tendsto (fun t => (u (x + t • (s * ‖gradient F x‖⁻¹) • gradient F x) - u x) / t)
+        (𝓝[>] 0) (𝓝 1)
 
 /-- **Variational solutions** [K–W, §3.2]. A pair `(u, χ)` is a variational solution on the open
 set `Ω` with constant `C_V` if
@@ -177,6 +258,10 @@ def heightH {n : ℕ} (u : Rn n → ℝ) (x : Rn n) (r : ℝ) : ℝ :=
 def monotonicityM {n : ℕ} (u χ : Rn n → ℝ) (x : Rn n) (r : ℝ) : ℝ :=
   energyD u χ x r - heightH u x r
 
+/-- The frequency `N_x(u; r) = (D_x(u; r) − |B₁|) / H_x(u; r)` [K–W, §4]. -/
+def frequencyN {n : ℕ} (u χ : Rn n → ℝ) (x : Rn n) (r : ℝ) : ℝ :=
+  (energyD u χ x r - unitBallVolume n) / heightH u x r
+
 /-- The set of highest density [K–W, §6]:
 `Σ^H = {x ∈ Ω : x ∈ closure {u > 0} and M_x(u; 0+) ≥ |B₁|}`. The condition `M_x(u; 0+) ≥ |B₁|`
 is written "`M_x(u; r)` converges, as `r → 0+`, to a real number `m ≥ |B₁|`". For a variational
@@ -185,6 +270,12 @@ solution `r ↦ M_x(u; r)` is nondecreasing [K–W, Proposition 3.4], so `M_x(u;
 def sigmaH {n : ℕ} (Ω : Set (Rn n)) (u χ : Rn n → ℝ) : Set (Rn n) :=
   {x | x ∈ Ω ∧ x ∈ closure {y | 0 < u y} ∧
     ∃ m : ℝ, Tendsto (monotonicityM u χ x) (𝓝[>] 0) (𝓝 m) ∧ unitBallVolume n ≤ m}
+
+/-- `Σ^H_t = {x ∈ Ω : B_t(x) ⋐ Ω, x ∈ closure {u > 0}, M_x(u; t) ≥ |B₁|}` [K–W, §6]. For `t > 0`,
+`B_t(x) ⋐ Ω` (compact closure in `Ω`) is `B̄_t(x) ⊆ Ω`. -/
+def sigmaHr {n : ℕ} (Ω : Set (Rn n)) (u χ : Rn n → ℝ) (t : ℝ) : Set (Rn n) :=
+  {x | x ∈ Ω ∧ closedBall x t ⊆ Ω ∧ x ∈ closure {y | 0 < u y} ∧
+    unitBallVolume n ≤ monotonicityM u χ x t}
 
 /-- `H_x(u; 0+) = lim_{r → 0+} H_x(u; r)`. Mathlib's `limUnder` returns an arbitrary value where
 the limit does not exist; the claims below assert that it exists at every point of `Σ^H`, which
@@ -200,28 +291,6 @@ def lastCoord (n : ℕ) [NeZero n] : Fin n :=
 `H_0(α(n)|y_n|; r) = 1`. -/
 def alphaN (n : ℕ) [NeZero n] : ℝ :=
   1 / √(∫ y in sphere (0 : Rn n) 1, y (lastCoord n) ^ 2 ∂hausdorffN n (n - 1))
-
-/-- The half-plane solution `u(y) = max(y_n, 0)`. -/
-def halfPlaneSolution (n : ℕ) [NeZero n] : Rn n → ℝ :=
-  fun y => max (y (lastCoord n)) 0
-
-/-- The two-plane solution `u(y) = |y_n|`. -/
-def twoPlaneSolution (n : ℕ) [NeZero n] : Rn n → ℝ :=
-  fun y => |y (lastCoord n)|
-
-/-- **Model solutions.** For every `n ≥ 1`:
-
-* `((y_n)⁺, χ_{(y_n)⁺ > 0})` is a variational solution on `ℝⁿ` with constant `1`, and
-  `0 ∉ Σ^H` for it;
-* `(|y_n|, χ_{|y_n| > 0})` is a variational solution on `ℝⁿ` with constant `1`, and `0 ∈ Σ^H`
-  for it;
-* `H_0(α(n)|y_n|; r) = 1` for every `r > 0`. -/
-def ModelCasesClaim (n : ℕ) [NeZero n] : Prop :=
-  (IsVariationalSolution univ 1 (halfPlaneSolution n) (posIndicator (halfPlaneSolution n)) ∧
-    (0 : Rn n) ∉ sigmaH univ (halfPlaneSolution n) (posIndicator (halfPlaneSolution n))) ∧
-  (IsVariationalSolution univ 1 (twoPlaneSolution n) (posIndicator (twoPlaneSolution n)) ∧
-    (0 : Rn n) ∈ sigmaH univ (twoPlaneSolution n) (posIndicator (twoPlaneSolution n))) ∧
-  ∀ r : ℝ, 0 < r → heightH (fun y => alphaN n * |y (lastCoord n)|) 0 r = 1
 
 /-- `S ⊆ ℝⁿ` is countably `ℋ^k`-rectifiable: up to an `ℋ^k`-null set it is contained in a countable
 union of Lipschitz images of `ℝ^k`. (Lipschitz images of all of `ℝ^k` rather than of subsets of
@@ -335,12 +404,82 @@ def LaplacianMeasureClaim (n : ℕ) [NeZero n] : Prop :=
     (∀ x ∈ sigmaH Ω u χ, Tendsto (heightH u x) (𝓝[>] 0) (𝓝 (heightHZero u x))) ∧
     HasDistribLaplacianOn Ω u (laplacianMeasure Ω u χ)
 
+/-- **[K–W, Theorem 7.2] (1)–(2).** For every `n ≥ 2` and `N₊` there is a constant `C` such that
+the following holds for every variational solution `(u, χ)`, with any constant `C_V`, on an open
+set `Ω ⊇ B̄₁` with `N_0(u; 1) ≤ N₊` (with `Σ^H`, `Σ^H_t` taken relative to `B₁`):
+
+1. if `0 ∈ Σ^H_t` with `t > 0`, then `|B_s(Σ^H_t ∩ B_{1/100})| ≤ C s` for `t ≤ s ≤ 1`;
+2. if `0 ∈ Σ^H`, then `|B_s(Σ^H ∩ B_{1/100})| ≤ C s` for `0 < s ≤ 1`,
+   `ℋ^{n-1}(Σ^H ∩ B_{1/100}) ≤ C`, and `Σ^H ∩ B_{1/100}` is countably `ℋ^{n-1}`-rectifiable.
+
+The constant depends only on `n` and `N₊` (the quantifier order `∀ N₊, ∃ C, ∀ C_V u χ t`). -/
+def SigmaHMainClaim (n : ℕ) : Prop :=
+  2 ≤ n → ∀ Nplus : ℝ, ∃ C : ℝ, ∀ (Ω : Set (Rn n)) (C_V : ℝ≥0) (u χ : Rn n → ℝ),
+    IsVariationalSolution Ω C_V u χ → closedBall 0 1 ⊆ Ω → frequencyN u χ 0 1 ≤ Nplus →
+      (∀ t : ℝ, 0 < t → (0 : Rn n) ∈ sigmaHr (ball 0 1) u χ t → ∀ s : ℝ, t ≤ s → s ≤ 1 →
+        volume (thickening s (sigmaHr (ball 0 1) u χ t ∩ ball 0 (1 / 100))) ≤
+          ENNReal.ofReal (C * s)) ∧
+      ((0 : Rn n) ∈ sigmaH (ball 0 1) u χ →
+        (∀ s : ℝ, 0 < s → s ≤ 1 →
+          volume (thickening s (sigmaH (ball 0 1) u χ ∩ ball 0 (1 / 100))) ≤
+            ENNReal.ofReal (C * s)) ∧
+        hausdorffN n (n - 1) (sigmaH (ball 0 1) u χ ∩ ball 0 (1 / 100)) ≤ ENNReal.ofReal C ∧
+        IsCountablyRectifiable n (n - 1) (sigmaH (ball 0 1) u χ ∩ ball 0 (1 / 100)))
+
+/-- **[K–W, Theorem 7.2] (3).** Let `n ≥ 2` and let `(u, χ)` be a variational solution on `B₁`
+with `N_0(u; 1) ≤ N₊`, and with `0 ∈ Σ^H` or `0 ∈ Σ^H_t` for some `t > 0`. Then
+`N_x(u; r) → 1` as `r → 0+` for `ℋ^{n-1}`-a.e. `x ∈ Σ^H`. -/
+def SigmaHFrequencyClaim (n : ℕ) : Prop :=
+  2 ≤ n → ∀ (C_V : ℝ≥0) (u χ : Rn n → ℝ), IsVariationalSolution (ball 0 1) C_V u χ →
+    ∀ Nplus : ℝ, frequencyN u χ 0 1 ≤ Nplus →
+    ((0 : Rn n) ∈ sigmaH (ball 0 1) u χ ∨ ∃ t : ℝ, 0 < t ∧ (0 : Rn n) ∈ sigmaHr (ball 0 1) u χ t) →
+    hausdorffN n (n - 1)
+      {x | x ∈ sigmaH (ball 0 1) u χ ∧ ¬ Tendsto (frequencyN u χ x) (𝓝[>] 0) (𝓝 1)} = 0
+
+/-- **[K–W, Theorem 9.3] = [K–W, Theorem 1.3]** (compactness of classical solutions). Let `n ≥ 2`
+and let `u_k` be classical solutions on `B₁` with `sup_k ‖u_k‖_{C^{0,1}(B₁)} ≤ C`: `|u_k| ≤ C` on
+`B₁` and `u_k` is `C`-Lipschitz on `B₁`. Then along a subsequence `u_{φ(k)}`, `u_{φ(k)} → u`
+locally uniformly in `B₁`, and:
+
+* `u` is `C`-Lipschitz on `B₁`, and `(u, χ_{u>0})` is a variational solution on `B₁` with
+  constant `C`;
+* `H_x(u; r) → H_x(u; 0+)` as `r → 0+` at every `x ∈ Σ^H`, and `α(n) √(H_x(u; 0+)) ≤ 1` for
+  `ℋ^{n-1}`-a.e. `x ∈ Σ^H` (`Σ^H` of `(u, χ_{u>0})` in `B₁`);
+* either `u ≡ 0` on `B₁`, or `χ_{u_{φ(k)}>0} → χ_{u>0}` in `L¹_loc(B₁)` and
+  `∂{u_{φ(k)} > 0} → ∂{u > 0}` locally in `B₁` in the Hausdorff sense;
+* `B₁ ∩ ∂{u > 0}` is countably `ℋ^{n-1}`-rectifiable with locally finite `ℋ^{n-1}`-measure in
+  `B₁`, and `Δu = ℋ^{n-1}⌊∂*{u>0} + 2 α(n) √(H_x(u; 0+)) ℋ^{n-1}⌊Σ^H` in `B₁`. -/
+def ClassicalCompactnessClaim (n : ℕ) [NeZero n] : Prop :=
+  2 ≤ n → ∀ (u : ℕ → Rn n → ℝ), (∀ k, IsClassicalSolution (ball 0 1) (u k)) → ∀ C : ℝ≥0,
+    (∀ k, ∀ x ∈ ball (0 : Rn n) 1, |u k x| ≤ C) → (∀ k, LipschitzOnWith C (u k) (ball 0 1)) →
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ v : Rn n → ℝ,
+      TendstoLocallyUniformlyOn (fun k => u (φ k)) v atTop (ball 0 1) ∧
+      LipschitzOnWith C v (ball 0 1) ∧
+      IsVariationalSolution (ball 0 1) C v (posIndicator v) ∧
+      (∀ x ∈ sigmaH (ball 0 1) v (posIndicator v),
+        Tendsto (heightH v x) (𝓝[>] 0) (𝓝 (heightHZero v x))) ∧
+      hausdorffN n (n - 1) {x | x ∈ sigmaH (ball 0 1) v (posIndicator v) ∧
+        ¬ alphaN n * √(heightHZero v x) ≤ 1} = 0 ∧
+      ((∀ x ∈ ball (0 : Rn n) 1, v x = 0) ∨
+        ((∀ K, IsCompact K → K ⊆ ball 0 1 →
+            Tendsto (fun k => ∫ x in K, |posIndicator (u (φ k)) x - posIndicator v x|) atTop
+              (𝓝 0)) ∧
+          ∀ K, IsCompact K → K ⊆ ball 0 1 → ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop,
+            (∀ x ∈ K ∩ frontier {y | 0 < v y},
+              ∃ y ∈ ball 0 1 ∩ frontier {y | 0 < u (φ k) y}, dist x y < ε) ∧
+            (∀ x ∈ K ∩ frontier {y | 0 < u (φ k) y},
+              ∃ y ∈ ball 0 1 ∩ frontier {y | 0 < v y}, dist x y < ε))) ∧
+      IsCountablyRectifiable n (n - 1) (ball 0 1 ∩ frontier {x | 0 < v x}) ∧
+      (∀ K, IsCompact K → K ⊆ ball 0 1 →
+        hausdorffN n (n - 1) (K ∩ frontier {x | 0 < v x}) < ∞) ∧
+      HasDistribLaplacianOn (ball 0 1) v (laplacianMeasure (ball 0 1) v (posIndicator v))
+
 end KWChallenge
 
 end
 -- END GENERATED VOCABULARY
 
-/-! # Challenge: Main Theorem, identification of `χ` and of `Δu` (vocabulary: `Vocabulary.lean`) -/
+/-! # Challenge: the numbered results of the paper (vocabulary: `Vocabulary.lean`) -/
 
 open KWChallenge
 
@@ -353,19 +492,11 @@ theorem challenge_chi_eq_indicator (n : ℕ) : ChiIdentificationClaim n := by
 theorem challenge_laplacian_measure_eq (n : ℕ) [NeZero n] : LaplacianMeasureClaim n := by
   sorry
 
-/-- **Non-vacuity check, not a theorem of the paper.** The half-plane solution `(y_n)⁺` and the
-two-plane solution `|y_n|` are variational solutions on `ℝⁿ`, `Σ^H` excludes the half-plane point
-`0` and contains the two-plane point `0`, and `H_0(α(n)|y_n|; r) = 1` [K–W, §8.2].
+theorem challenge_sigmaH_main (n : ℕ) : SigmaHMainClaim n := by
+  sorry
 
-What it guards against:
+theorem challenge_sigmaH_main_frequency (n : ℕ) : SigmaHFrequencyClaim n := by
+  sorry
 
-* A vacuous definition of variational solution: the domain-variation identity, the Lipschitz
-  bound, and the other conditions are met by two explicit, genuinely different solutions, neither
-  of them differentiable on its free boundary.
-* A trivial `Σ^H`: it contains the two-plane point and excludes the half-plane point.
-* A wrong normalization of `α(n)` or of the sphere integrals in `H`.
-
-It does not test the domain-variation identity negatively (a pair that fails it), and it does
-not compute a reduced boundary or a Laplacian measure. -/
-theorem challenge_model_cases (n : ℕ) [NeZero n] : ModelCasesClaim n := by
+theorem challenge_classical_compactness (n : ℕ) [NeZero n] : ClassicalCompactnessClaim n := by
   sorry

@@ -9,6 +9,8 @@ public import InnerVariational.Basic.Setup
 import Mathlib.Topology.UniformSpace.Uniformizable
 import Mathlib.MeasureTheory.Measure.RegularityCompacts
 import Mathlib.Analysis.Calculus.Rademacher
+import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import GMTFoundations.Defs.Setup
 

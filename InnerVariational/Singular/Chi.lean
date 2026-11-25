@@ -100,14 +100,14 @@ theorem volume_eq_zero_of_hausdorffN_eq_zero (hn : 1 ≤ n) {s : Set (Rn n)}
   have hc : ENNReal.ofReal (unitBallVolume (n - 1) / 2 ^ (n - 1)) ≠ 0 :=
     (ENNReal.ofReal_pos.2 (div_pos (unitBallVolume_pos _) (pow_pos two_pos _))).ne'
   have h1 : Measure.hausdorffMeasure ((n - 1 : ℕ) : ℝ) s = 0 := by
-    rw [hausdorffN, Measure.smul_apply, smul_eq_mul, mul_eq_zero] at h
+    rw [hausdorffN, smul_apply, smul_eq_mul, mul_eq_zero] at h
     exact h.resolve_left hc
   have hlt : ((n - 1 : ℕ) : ℝ) < ((n : ℕ) : ℝ) := by exact_mod_cast (by omega : n - 1 < n)
   have h2 : Measure.hausdorffMeasure ((n : ℕ) : ℝ) s = 0 :=
     (Measure.hausdorffMeasure_zero_or_top hlt s).resolve_right
       (by rw [h1]; exact ENNReal.zero_ne_top)
   rw [← EuclideanSpace.euclideanHausdorffMeasure_eq_volume, Measure.euclideanHausdorffMeasure_def,
-    Measure.smul_apply, h2, smul_zero]
+    smul_apply, h2, smul_zero]
 
 /-- A set has density `1` at each of its interior points. -/
 theorem hasDensity_one_of_mem_nhds {E : Set (Rn n)} {x : Rn n} (hE : E ∈ 𝓝 x) :

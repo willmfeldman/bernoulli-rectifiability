@@ -2,12 +2,15 @@ module
 
 public import Vocabulary
 public import InnerVariational
+public import Sperner
 
 /-!
-# Solution: variational solutions with a Lipschitz coefficient
+# Solution: results beyond the paper
 
-The trusted vocabulary of `Vocabulary.lean` is reconciled with the library's, then the library
-theorems of `InnerVariational/Statements/LipschitzQ.lean` are applied.
+For the Lipschitz-coefficient claims, the trusted vocabulary of `Vocabulary.lean` is reconciled
+with the library's, then the library theorems of `InnerVariational/Statements/LipschitzQ.lean`
+are applied. Sperner's inequality is literally the statement of `Sperner.sperner_half_volume`,
+proved in the Mathlib-only library `Sperner` of this repository.
 
 * `unitBallVolume`, `hausdorffN`, `divergence`, `posIndicator`, `energyDq`, `oneHomRescale` and
   `chiRescale` are definitionally the library's; `IsVariationalSolutionQ`, `QBounds` and
@@ -150,3 +153,9 @@ theorem challenge_chi_eq_indicatorQ (n : ℕ) : ChiIdentificationQClaim n := by
   refine InnerVariational.Singular.chi_eq_indicator_of_localQ (Q := Q) hn hU fun x hx => ?_
   obtain ⟨V, hVo, hxV, hVU, C_V, L, c, C', hQ, hKW⟩ := hloc x hx
   exact ⟨V, hVo, hxV, hVU, C_V, L, c, C', qBounds_iff.1 hQ, isVariationalSolutionQ_iff.1 hKW⟩
+
+open SpernerChallenge
+
+theorem challenge_sperner_half_volume (n : ℕ) : SpernerHalfVolumeClaim n := by
+  intro hn u hLip hnn hhom y₀ hy₀ hharm
+  exact Sperner.sperner_half_volume hn hLip hnn hhom hy₀ hharm

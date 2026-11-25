@@ -3,12 +3,17 @@ module
 public import Mathlib
 
 /-!
-# Trusted statements: variational solutions with a Lipschitz coefficient
+# Trusted statements: results beyond the paper
 
-This file imports Mathlib only. It is the complete trusted surface of the `lipschitz-q`
-challenge: `Challenge.lean` and `Solution.lean` both state the six claims below.
+This file imports Mathlib only. It is the complete trusted surface of the `extensions`
+challenge: `Challenge.lean` and `Solution.lean` both state the seven claims below. They go beyond
+the numbered results of the paper formalized in the `paper-results` challenge: six are the
+Lipschitz-coefficient forms of results of that paper, and one is Sperner's inequality, which the
+paper uses as a technical input.
 
-## Source
+## Variational solutions with a Lipschitz coefficient (namespace `KWChallenge`)
+
+### Source
 
 D. Kriventsov and G. S. Weiss, *Rectifiability, finite Hausdorff measure, and compactness for
 non-minimizing Bernoulli free boundaries*, Comm. Pure Appl. Math. 78 (2025), no. 3,
@@ -34,10 +39,10 @@ result of the paper for `Q ≡ 1`.
 * `ChiIdentificationQClaim`: either `u ≡ 0` and `χ = 1` a.e., or `χ = χ_{u>0}` a.e.
   ([K–W, Theorem 8.6]), for a solution given near each point of a connected set.
 
-## Vocabulary
+### Vocabulary
 
 Every notion is defined below from Mathlib; `unitBallVolume`, `hausdorffN`, `divergence`,
-`posIndicator` and `heightH` are the same as in the `main-theorem` challenge. The ambient space
+`posIndicator` and `heightH` are the same as in the `paper-results` challenge. The ambient space
 is `ℝⁿ = EuclideanSpace ℝ (Fin n)` with Lebesgue measure `volume`, and every claim assumes
 `n ≥ 2`. `Q, u, χ` are total functions `ℝⁿ → ℝ`; only their values on `Ω` enter the definitions.
 
@@ -46,7 +51,7 @@ is `ℝⁿ = EuclideanSpace ℝ (Fin n)` with Lebesgue measure `volume`, and eve
 * `IsVariationalSolutionQ Ω C_V Q u χ`: the definition of variational solution of [K–W, §3.2]
   with the domain-variation identity of `∫ (|∇u|² + Q² χ)` in place of that of
   `∫ (|∇u|² + χ)`, written out in full (see its docstring). For `Q ≡ 1` it is the definition of
-  the `main-theorem` challenge.
+  the `paper-results` challenge.
 * `QBounds Ω Q L c C'`: `Q` is `L`-Lipschitz on `Ω` and `0 < c ≤ Q ≤ C'` on `Ω`.
 * `energyDq`, `heightH`, `monotonicityMq`: the quantities `D`, `H`, `M = D − H` of [K–W, §3.3]
   with the coefficient frozen at a constant `q`, that is, with `χ` replaced by `q² χ` in `D`.
@@ -59,7 +64,7 @@ is `ℝⁿ = EuclideanSpace ℝ (Fin n)` with Lebesgue measure `volume`, and eve
 * `oneHomRescale u x r = u_{x,r} = u(x + r ·) / r` and `chiRescale χ x r = χ_{x,r} = χ(x + r ·)`,
   the rescalings (3.6).
 
-## Differences from the paper
+### Differences from the paper
 
 * The paper states these results for `Q ≡ 1` only; see above.
 * `Σ^H` is defined with the limit `M^{Q(x)}_x(u; 0+)`, as in [K–W, §6]. For a non-constant
@@ -76,11 +81,39 @@ is `ℝⁿ = EuclideanSpace ℝ (Fin n)` with Lebesgue measure `volume`, and eve
 * The identification of `χ` is stated for a set `U` that is connected and on which `(u, χ)` is a
   solution near every point, with a coefficient bounded and Lipschitz on each neighbourhood. If
   `u ≡ 0` on `U` it also asserts `χ = 1` a.e. on `U`.
+
+## Sperner's inequality (namespace `SpernerChallenge`)
+
+### Source
+
+E. Sperner, *Zur Symmetrisierung von Funktionen auf Sphären*, Math. Z. 134 (1973), 317–327.
+
+Sperner's inequality says that among open subsets of the unit sphere `S^{n-1}` with a given first
+Dirichlet eigenvalue of the Laplace–Beltrami operator, spherical caps have the least area. It is
+used in D. Kriventsov and G. S. Weiss, *Rectifiability, finite Hausdorff measure, and compactness
+for non-minimizing Bernoulli free boundaries*, Comm. Pure Appl. Math. 78 (2025), no. 3,
+DOI 10.1002/cpa.22226, arXiv:2306.10131 (numbering of arXiv v2), in the proofs of Lemma 8.1 and
+Lemma 8.3, in the following form: a one-homogeneous blow-up `u₀ ≥ 0` that is harmonic in
+`{u₀ > 0}` has, on each component of `{u₀ > 0} ∩ ∂B₁`, a positive Dirichlet eigenfunction with
+eigenvalue `n − 1`. The cap with first eigenvalue `n − 1` is the half-sphere, so each such
+component has at least half the area of the sphere, and equality holds only for a half-sphere, on
+which `u₀` is linear.
+
+### The claim
+
+The claim is stated for the cone over the spherical domain, so that no spherical calculus is
+needed: `U` is the connected component of `{u > 0}` through a point `y₀`, and "`U ∩ ∂B₁` has at
+least half the area of `∂B₁`" is the equivalent statement `|U ∩ B₁| ≥ |B₁| / 2` about the cone.
+All notions are Mathlib's: `EuclideanSpace ℝ (Fin n)` with Lebesgue measure `volume`,
+`LipschitzWith`, `connectedComponentIn`, and `InnerProductSpace.HarmonicAt` (`C²` near the point
+with vanishing Laplacian nearby).
 -/
 
 @[expose] public section
 
 noncomputable section
+
+section
 
 open MeasureTheory Metric Set Filter Topology InnerProductSpace
 open scoped NNReal ENNReal RealInnerProductSpace
@@ -116,7 +149,7 @@ on the open set `Ω` with constant `C_V` for the coefficient `Q` if
    `∫ ((|∇u|² + Q² χ) div ξ − 2 ∇u · Dξ ∇u + ∇(Q²) · ξ χ) = 0`
    (the first variation of `∫ (|∇u|² + Q² χ)` under the domain deformations `x ↦ x + t ξ(x)`).
 
-Items 1–3 and the encoding are those of the definition of [K–W, §3.2] (see the `main-theorem`
+Items 1–3 and the encoding are those of the definition of [K–W, §3.2] (see the `paper-results`
 challenge); for `Q ≡ 1` the definition is that one. `∇(Q²) · ξ` is written
 `D(Q²)(x) ξ(x)`, with Mathlib's Fréchet derivative, which is `0` where `Q²` is not
 differentiable; for `Q` Lipschitz on `Ω` this is a Lebesgue-null subset of `Ω` (Rademacher).
@@ -278,5 +311,35 @@ def ChiIdentificationQClaim (n : ℕ) : Prop :=
       χ =ᵐ[volume.restrict U] posIndicator u
 
 end KWChallenge
+
+end
+
+section
+
+open MeasureTheory Metric Set InnerProductSpace
+open scoped NNReal RealInnerProductSpace
+
+namespace SpernerChallenge
+
+/-- **Sperner's inequality**, homogeneous form, with the equality case. Let `n ≥ 2`, let
+`u : ℝⁿ → [0, ∞)` be Lipschitz and one-homogeneous (`u(t y) = t u(y)` for `t > 0`), let
+`u(y₀) > 0`, and let `U` be the connected component of `{u > 0}` containing `y₀`. If `u` is
+harmonic at every point of `U`, then `|U ∩ B₁| ≥ |B₁| / 2`. If equality holds, then `U` is an
+open half-space `{y : ⟪y, e⟫ > 0}` with `‖e‖ = 1`, and `u(y) = a ⟪y, e⟫` on `U` for some `a > 0`. -/
+def SpernerHalfVolumeClaim (n : ℕ) : Prop :=
+  2 ≤ n → ∀ u : EuclideanSpace ℝ (Fin n) → ℝ, (∃ L, LipschitzWith L u) → (∀ y, 0 ≤ u y) →
+    (∀ y (t : ℝ), 0 < t → u (t • y) = t * u y) → ∀ y₀ : EuclideanSpace ℝ (Fin n), 0 < u y₀ →
+    (∀ y ∈ connectedComponentIn {y | 0 < u y} y₀, HarmonicAt u y) →
+    (volume (ball (0 : EuclideanSpace ℝ (Fin n)) 1)).toReal / 2 ≤
+        (volume (connectedComponentIn {y | 0 < u y} y₀ ∩ ball 0 1)).toReal ∧
+      ((volume (connectedComponentIn {y | 0 < u y} y₀ ∩ ball 0 1)).toReal =
+          (volume (ball (0 : EuclideanSpace ℝ (Fin n)) 1)).toReal / 2 →
+        ∃ e : EuclideanSpace ℝ (Fin n), ‖e‖ = 1 ∧
+          connectedComponentIn {y | 0 < u y} y₀ = {y | 0 < ⟪y, e⟫} ∧
+          ∃ a : ℝ, 0 < a ∧ ∀ y ∈ connectedComponentIn {y | 0 < u y} y₀, u y = a * ⟪y, e⟫)
+
+end SpernerChallenge
+
+end
 
 end

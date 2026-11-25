@@ -15,6 +15,7 @@ public import InnerVariational.Defs.VariationalSolution
 public import InnerVariational.Kernel.VariationalQ
 import InnerVariational.Kernel.IBP
 import InnerVariational.Basic.SphereIntegral
+import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-!
 # The Rellich–Pohozaev identity (3.7)

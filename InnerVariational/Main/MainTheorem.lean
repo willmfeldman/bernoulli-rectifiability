@@ -149,7 +149,7 @@ theorem hausdorffN_frontier_diff_sigmaH_diff_reducedBoundary_eq_zero (hn : 2 ≤
       (Ω ∩ {y | 0 < u y} : Set (Rn n)) := by
     rw [Filter.EventuallyEq, ae_restrict_iff' h.isOpen.measurableSet] at hae
     filter_upwards [hae] with y hy
-    refine propext ⟨fun hy' => ⟨hy'.1, ?_⟩, fun hy' => ?_⟩
+    refine ⟨fun hy' => ⟨hy'.1, ?_⟩, fun hy' => ?_⟩
     · have hχ := hy hy'.1
       rw [hy'.2.2] at hχ
       by_contra hp

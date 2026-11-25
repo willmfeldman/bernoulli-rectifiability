@@ -91,9 +91,9 @@ theorem exists_subseq_tendsto_of_integral_mul_divergence_le {V : Set (Rn n)} (hV
     have e : ∫ y in K, |f (φ (ψ k)) y - f₀ y| = ∫ y in K, ‖(f (φ (ψ k)) - f₀) y‖ := by
       simp only [Pi.sub_apply, Real.norm_eq_abs]
     simp only [Function.comp_apply]
-    rw [e, integral_norm_eq_lintegral_enorm (μ := volume.restrict K) (f := f (φ (ψ k)) - f₀)
+    rw [e, integral_norm_eq_lintegral_eNorm (μ := volume.restrict K) (f := f (φ (ψ k)) - f₀)
       ((hf _).sub hf₀).aestronglyMeasurable,
-      eLpNorm_one_eq_lintegral_enorm ((hf _).sub hf₀).aestronglyMeasurable]
+      eLpNorm_one_eq_lintegral_eNorm ((hf _).sub hf₀).aestronglyMeasurable]
   · -- a.e. convergence on each `K_m` by summability of the `L¹(K_m)` norms
     have hVK : V = ⋃ j, Kx j := by
       refine Subset.antisymm (fun y hy ↦ ?_) (iUnion_subset (Vendor.Analysis.exhaust_subset V))
@@ -103,12 +103,12 @@ theorem exists_subseq_tendsto_of_integral_mul_divergence_le {V : Set (Rn n)} (hV
     rw [hVK, ae_restrict_iUnion_iff]
     intro m
     set g : ℕ → Rn n → ℝ≥0∞ := fun j y ↦ ‖f (φ (ψ (j + m))) y - f₀ y‖ₑ with hg
-    have hgm : ∀ j, Measurable (g j) := fun j ↦ ((hf _).sub hf₀).enorm
+    have hgm : ∀ j, Measurable (g j) := fun j ↦ ((hf _).sub hf₀).eNorm
     have hgj : ∀ j, ∫⁻ y in Kx m, g j y ≤ (1 / 2 : ℝ≥0∞) ^ j := by
       intro j
       calc ∫⁻ y in Kx m, g j y
           = eLpNorm (f (φ (ψ (j + m))) - f₀) 1 (volume.restrict (Kx m)) := by
-            rw [eLpNorm_one_eq_lintegral_enorm ((hf _).sub hf₀).aestronglyMeasurable]; rfl
+            rw [eLpNorm_one_eq_lintegral_eNorm ((hf _).sub hf₀).aestronglyMeasurable]; rfl
         _ ≤ eLpNorm (f (φ (ψ (j + m))) - f₀) 1 (volume.restrict (Kx (j + m))) :=
             eLpNorm_mono_measure _
               (Measure.restrict_mono (Vendor.Analysis.exhaust_mono V (Nat.le_add_left m j)) le_rfl)
@@ -117,7 +117,7 @@ theorem exists_subseq_tendsto_of_integral_mul_divergence_le {V : Set (Rn n)} (hV
             (Nat.le_add_right j m)
     have hsum : ∫⁻ y in Kx m, ∑' j, g j y ≠ ⊤ := by
       rw [lintegral_tsum fun j ↦ (hgm j).aemeasurable]
-      refine ne_top_of_le_ne_top ?_ (ENNReal.tsum_le_tsum hgj)
+      refine ne_top_of_le_ne_top ?_ (tsum_le_tsum hgj)
       rw [ENNReal.tsum_geometric]
       exact ENNReal.inv_ne_top.2 (by norm_num)
     filter_upwards [ae_lt_top' (Measurable.aemeasurable (Measurable.tsum hgm)) hsum]
@@ -127,7 +127,7 @@ theorem exists_subseq_tendsto_of_integral_mul_divergence_le {V : Set (Rn n)} (hV
     rw [ENNReal.toReal_zero] at h1
     have h2 : Tendsto (fun j ↦ f (φ (ψ (j + m))) y) atTop (𝓝 (f₀ y)) := by
       refine tendsto_iff_norm_sub_tendsto_zero.2 (h1.congr fun j ↦ ?_)
-      simp only [Function.comp_apply, hg, toReal_enorm]
+      simp only [Function.comp_apply, hg, toReal_eNorm]
     exact (tendsto_add_atTop_iff_nat m).1 h2
 
 end InnerVariational.Registry

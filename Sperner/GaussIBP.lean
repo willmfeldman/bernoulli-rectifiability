@@ -7,6 +7,10 @@ module
 
 public import Sperner.Basic
 import Mathlib.Analysis.Calculus.Rademacher
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
 # Integration by parts for Lipschitz functions

@@ -44,13 +44,13 @@ variable {d : ℕ}
 /-! ### A compact exhaustion of an open set -/
 
 /-- The compact exhaustion `K_m = B̄_m(0) ∩ {x : dist(x, Uᶜ) ≥ 1/(m+1)}` of an open `U`. -/
-def exhaust (U : Set (Rn d)) (m : ℕ) : Set (Rn d) :=
+noncomputable def exhaust (U : Set (Rn d)) (m : ℕ) : Set (Rn d) :=
   closedBall 0 m ∩ {x | ∀ y ∉ U, ((m : ℝ) + 1)⁻¹ ≤ dist x y}
 
 theorem isClosed_exhaust (U : Set (Rn d)) (m : ℕ) : IsClosed (exhaust U m) := by
   refine isClosed_closedBall.inter ?_
   simp only [ofPred_forall]
-  exact isClosed_biInter fun y _ ↦
+  exact isClosed_iInter fun y ↦ isClosed_iInter fun _ ↦
     isClosed_le continuous_const (continuous_id.dist continuous_const)
 
 theorem isCompact_exhaust (U : Set (Rn d)) (m : ℕ) : IsCompact (exhaust U m) :=

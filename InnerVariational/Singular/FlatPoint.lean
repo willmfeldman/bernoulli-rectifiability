@@ -474,7 +474,7 @@ theorem tendsto_tangential {ν : Rn n} (hν : ‖ν‖ = 1) (hflat : IsFlatAt Ω
       setIntegral_mono_set
         (Dichotomy.integrableOn_sq_inner_gradient_sub_mul_of_lipschitzOnWith hlip
           (measurableSet_ball.diff measurableSet_ball) hann _ l)
-        (Eventually.of_forall fun z => sq_nonneg _) hAy.eventuallyLE
+        (Eventually.of_forall fun z => sq_nonneg _) hAy.eventuallySubset
     have h2 := hy.setIntegral_homogeneity_le h hr'0 hΩ50
     have hH20 : heightH u y (20 * r') ≤ Q * heightH u x ρ := by
       have hc := hcomp Ω C u χ x x y r' l εp h hr'0 hΩ50 (by rw [hl]; linarith [ht.2]) hpx hy
@@ -536,7 +536,8 @@ theorem tendsto_tangential {ν : Rn n} (hν : ‖ν‖ = 1) (hflat : IsFlatAt Ω
   have hgrad : ∫ z in A, ‖gradient u z‖ ^ 2 ≤ K₀ * (ρ ^ n * Hx) :=
     (setIntegral_mono_set (h.integrableOn_norm_gradient_sq (ball_subset_closedBall.trans
       ((closedBall_subset_closedBall (by linarith)).trans hRΩ)))
-      (Eventually.of_forall fun z => sq_nonneg _) (sdiff_subset (s := ball x ρ)).eventuallyLE).trans
+      (Eventually.of_forall fun z => sq_nonneg _)
+      (sdiff_subset (s := ball x ρ)).eventuallySubset).trans
       (hen ρ ⟨hρ0, hρ1⟩)
   have hsum : ∑ i : Fin n, 800 * (ρ⁻¹) ^ 2 * (2 * (∫ z in A, F x z) + 2 * ∫ z in A, F (a i) z) ≤
       n * (800 * (ρ⁻¹) ^ 2 * (4 * P)) := by

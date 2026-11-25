@@ -190,10 +190,10 @@ Lipschitz. -/
 theorem exists_log (hg : LipschitzOnWith K g s) {c : ℝ} (hc : 0 < c) (hgc : ∀ x ∈ s, c ≤ g x) :
     ∃ M, LipschitzOnWith M (fun x => Real.log (g x)) s := by
   have hlog : LipschitzOnWith (Real.toNNReal c⁻¹) Real.log (Ici c) := by
-    refine (convex_Ici c).lipschitzOnWith_of_nnnorm_deriv_le
+    refine (convex_Ici c).lipschitzOnWith_of_nnNorm_deriv_le
       (fun x hx => Real.differentiableAt_log (hc.trans_le hx).ne') fun x hx => ?_
     have hx0 : 0 < x := hc.trans_le hx
-    rw [Real.deriv_log, ← NNReal.coe_le_coe, coe_nnnorm, Real.norm_eq_abs,
+    rw [Real.deriv_log, ← NNReal.coe_le_coe, coe_nnNorm, Real.norm_eq_abs,
       abs_of_pos (inv_pos.2 hx0), Real.coe_toNNReal _ (inv_pos.2 hc).le]
     exact inv_anti₀ hc hx
   exact ⟨_, hlog.comp hg fun x hx => hgc x hx⟩

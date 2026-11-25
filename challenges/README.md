@@ -1,7 +1,6 @@
 # Comparator challenges
 
-This directory contains standalone [Comparator](https://github.com/leanprover/comparator)
-workspaces for the headline theorems of `InnerVariational`, the formalization of
+This directory contains two standalone comparator workspaces for the headline theorems of `InnerVariational`, the formalization of
 
 > D. Kriventsov and G. S. Weiss, *Rectifiability, finite Hausdorff measure, and compactness for
 > non-minimizing Bernoulli free boundaries*, Comm. Pure Appl. Math. 78 (2025), no. 3,
@@ -11,13 +10,14 @@ workspaces for the headline theorems of `InnerVariational`, the formalization of
 Theorem numbers refer to arXiv version 2 of the paper. Comparator checks that a solution proves
 exactly the statement of a trusted challenge, passes the kernel, and uses only permitted axioms.
 
-Every workspace has:
+`paper-results` holds exactly the numbered results of the paper; `extensions` holds the results
+beyond the paper (a Lipschitz coefficient, and Sperner's inequality). Every workspace has:
 
 - `Vocabulary.lean`: the trusted mathematical claims, a Lean module importing Mathlib only. Every
   notion the claims use (normalized Hausdorff measure, divergence, variational and classical
   solutions, the quantities `D`, `H`, `M`, `N`, the set of highest density `Σ^H`, `H_x(u; 0+)`,
   `α(n)`, countable rectifiability, Gauss–Green pairs and the reduced boundary, the Laplacian
-  measure, distributional Laplacians, and in `lipschitz-q` their versions with a Lipschitz
+  measure, distributional Laplacians, and in `extensions` their versions with a Lipschitz
   coefficient and viscosity solutions) is defined in this file from Mathlib, so a reader can check
   the meaning of each claim without reading the library;
 - `Challenge.lean`: the trusted challenge, a single module importing Mathlib only. Its block
@@ -36,24 +36,21 @@ The trusted files are `Vocabulary.lean`, `Challenge.lean`, `config.json` and `la
 `Challenge.lean` carries exactly the current vocabulary and imports Mathlib only; Comparator is
 still the authority on statement equality.
 
-| Workspace | Paper | Challenge theorems | Library theorems | Trusted lines |
-|---|---|---|---|---:|
-| `main-theorem` | Theorems 1.2, 8.6, 8.7; non-vacuity check (§3.1, §8.2) | `challenge_main_theorem`, `challenge_chi_eq_indicator`, `challenge_laplacian_measure_eq`, `challenge_model_cases` | `InnerVariational.Statements.main_theorem`, `InnerVariational.Statements.chi_eq_indicator`, `InnerVariational.Statements.laplacian_measure_eq` (the non-vacuity check is proved in the solution from library lemmas) | 371 |
-| `sigma-h` | Theorem 7.2 | `challenge_sigmaH_main`, `challenge_sigmaH_main_frequency` | `InnerVariational.Statements.sigmaH_main`, `InnerVariational.Statements.sigmaH_main_frequency` | 224 |
-| `classical-compactness` | Theorem 9.3 (= Theorem 1.3) | `challenge_classical_compactness` | `InnerVariational.Statements.classical_compactness` | 308 |
-| `sperner` | Sperner's inequality, used in Lemmas 8.1 and 8.3 | `challenge_sperner_half_volume` | `Sperner.sperner_half_volume` | 75 |
-| `lipschitz-q` | Lipschitz coefficient: §6 (`Σ^H`), Proposition 3.4, Lemma 8.3, Theorem 8.6, blow-up limits | `challenge_sigmaHQ_density`, `challenge_sigmaHQ_closed`, `challenge_viscosityQ`, `challenge_blowup_limitQ`, `challenge_blowup_homogeneousQ`, `challenge_chi_eq_indicatorQ` | `InnerVariational.IsVariationalSolutionQ.mem_sigmaHQ_iff_frontier_inter`, `.closure_sigmaHQ_inter_subset`, `.isViscositySolutionQ_diff_sigmaHQ`, `.exists_blowup_limit`, `.blowup_homogeneous`, `InnerVariational.Singular.chi_eq_indicator_of_localQ` | 308 |
+| Workspace | Paper | Challenge theorems | Library theorems |
+|---|---|---|---|
+| `paper-results` | Theorems 1.2, 7.2, 8.6, 8.7, 9.3 (= Theorem 1.3) | `challenge_main_theorem`, `challenge_chi_eq_indicator`, `challenge_laplacian_measure_eq`, `challenge_sigmaH_main`, `challenge_sigmaH_main_frequency`, `challenge_classical_compactness` | `InnerVariational.Statements.main_theorem`, `.chi_eq_indicator`, `.laplacian_measure_eq`, `.sigmaH_main`, `.sigmaH_main_frequency`, `.classical_compactness` |
+| `extensions` | Lipschitz coefficient: §6 (`Σ^H`), Proposition 3.4, Lemma 8.3, Theorem 8.6, blow-up limits; Sperner's inequality, used in Lemmas 8.1 and 8.3 | `challenge_sigmaHQ_density`, `challenge_sigmaHQ_closed`, `challenge_viscosityQ`, `challenge_blowup_limitQ`, `challenge_blowup_homogeneousQ`, `challenge_chi_eq_indicatorQ`, `challenge_sperner_half_volume` | `InnerVariational.IsVariationalSolutionQ.mem_sigmaHQ_iff_frontier_inter`, `.closure_sigmaHQ_inter_subset`, `.isViscositySolutionQ_diff_sigmaHQ`, `.exists_blowup_limit`, `.blowup_homogeneous`, `InnerVariational.Singular.chi_eq_indicator_of_localQ`, `Sperner.sperner_half_volume` |
 
-"Trusted lines" counts `Challenge.lean`, which contains the vocabulary. The shared vocabulary (variational
-solutions, `Σ^H`, the Laplacian measure) is repeated in each workspace that needs it, since the
-workspaces are standalone; the copies are identical.
+The vocabulary shared by the two workspaces (`Rn`, `hausdorffN`, `divergence`, `posIndicator`,
+`heightH`, ...) is repeated in each, since the workspaces are standalone; the copies are identical.
 
-Coverage: `main-theorem`, `sigma-h`, `classical-compactness` and `sperner` certify the theorems
-of the paper, for the constant coefficient `Q ≡ 1` (eight challenge theorems). `lipschitz-q`
-certifies the results that are also proved for a Lipschitz coefficient (six challenge theorems;
-see the next section). `challenge_model_cases` in `main-theorem` is a sanity check (non-vacuity of
-the definitions) and is not counted as theorem coverage. Theorem 1.4 (= Theorem 10.1, singular perturbation limits) is not
-part of this release.
+Coverage: `paper-results` certifies the numbered theorems of the paper, for the constant
+coefficient `Q ≡ 1` (six challenge theorems). `extensions` certifies the results that are also
+proved for a Lipschitz coefficient (six challenge theorems; see the next section) and Sperner's
+inequality with the equality case. Only research results are compared: the non-vacuity check of
+the definitions (the model solutions `(y_1)⁺` and `|y_1|`) is the library theorem
+`InnerVariational.Sanity.model_cases`, stated in the library's vocabulary. Theorem 1.4 (= Theorem
+10.1, singular perturbation limits) is not part of this release.
 
 ## Lipschitz coefficient
 
@@ -61,7 +58,7 @@ The paper studies the functional `∫ (|∇u|² + χ)`. The library also treats
 `∫ (|∇u|² + Q² χ)` for a coefficient `Q` that is Lipschitz with `0 < c ≤ Q ≤ C'` on `Ω`, in
 dimension `n ≥ 2`. A variational solution for `Q` satisfies the domain-variation identity of this
 functional, which has the extra term `∇(Q²) · ξ χ`. The following results are proved for such
-`Q`, and `lipschitz-q` certifies them:
+`Q`, and `extensions` certifies them:
 
 - the identification of `χ` (Theorem 8.6): either `u ≡ 0` and `χ = 1` a.e., or `χ = χ_{u>0}` a.e.;
 - `Σ^H` is relatively closed in `Ω` (Section 6);
@@ -109,47 +106,37 @@ revisions as the root manifest, with the root package as a path dependency.
 ## Release verification path
 
 The release gate is the comparator workflow `.github/workflows/release-comparator.yml` with
-`scripts/release-comparator.sh`, adapted from gmt-foundations, on a fresh GitHub-hosted Linux
-runner. It:
+`scripts/release-comparator.sh`, on a fresh GitHub-hosted Linux runner. It:
 
 1. checks out the exact release commit;
 2. fetches the Mathlib cache and builds the trusted library;
-3. installs the pinned tools (below);
+3. prepares the sandbox of the toolchain's `lake comparator` (bubblewrap and unprivileged user
+   namespaces);
 4. builds only the trusted `Vocabulary` and `Challenge` targets of each workspace, outside the
-   sandbox (Comparator's sandbox cannot write the shared dependency folder);
-5. runs Comparator on every `challenges/*/config.json`, failing on any statement mismatch or
-   unpermitted axiom; and
+   sandbox (the sandbox cannot write the shared dependency folder);
+5. runs `lake comparator --paranoid` on every `challenges/*/config.json`, from a copy of the
+   repository outside `/home` (the sandbox hides home directories), failing on any statement
+   mismatch, kernel rejection or unpermitted axiom; and
 6. uploads an attestation artifact.
 
 Do not run `lake build Solution`, or otherwise compile `Solution.lean`, in the release workspace
-before Comparator has processed it. This ordering follows Comparator's documented threat model.
+before the comparator has processed it. This ordering follows the comparator's threat model.
 
-Pinned release tools:
-
-- Lean and Mathlib: `v4.35.0-rc3` (Mathlib `c55e6e786f49471c72fbddbec5415808896aec1e`);
-- Comparator: `fd5d5bcf14177b187f66d4502071268d877887c3`;
-- `lean4export`: `66f1fb4bc256072069767fce52d39480e4524869`, built with this repository's
-  `lean-toolchain`; and
-- `landrun`: `811cfff51ceaf3d9843708aa6d22e9b84ccac8b4`.
-
-Comparator runs under `landrun` without the additional `systemd-run` containment that upstream
-recommends for a full adversarial guarantee. A passing run establishes Comparator's statement,
-kernel and permitted-axiom checks, not that stronger sandbox claim.
+There are no separately pinned tools: `lake comparator`, the exporter and the additional kernels
+run by `--paranoid` ship with the Lean toolchain in `lean-toolchain` (`v4.36.0`, with Mathlib
+`v4.36.0`), so the toolchain pin is the tool pin.
 
 The attestation artifact contains `attestation.json` (tested commit and tree SHA, Lean and
-Mathlib revisions, the three tool revisions, and each configuration with its result and axiom
+Mathlib revisions, the comparator engine, and each configuration with its result and axiom
 check) and the complete per-configuration logs. Before a version tag, dispatch the workflow on
 the exact release commit, require it to pass, and attach the artifact to the GitHub release.
 
 ## Acceptance record
 
-No Comparator run has been recorded yet. The first release run will be summarized here:
+The comparator run of each release is attached to its GitHub release as
+`comparator-attestation-<tag>.zip`.
 
-| Date | Commit | Workflow run | Tool revisions | `main-theorem` | `sigma-h` | `classical-compactness` | `sperner` | `lipschitz-q` |
-|---|---|---|---|---|---|---|---|---|
-| _pending_ | | | | | | | | |
-
-Local checks at the time of writing: all five workspaces build `Vocabulary`, `Challenge` and
+Local checks at the time of writing: both workspaces build `Vocabulary`, `Challenge` and
 `Solution`, and `#print axioms` on every solution theorem gives exactly `propext`,
 `Classical.choice` and `Quot.sound`.
 
@@ -183,7 +170,7 @@ from the library's in three places, and there the solution uses real theorems:
   `M_x(u; r) ≥ |B₁|` for every admissible `r`; the solution uses the monotonicity formula and the
   existence of `M_x(u; 0+)` (Propositions 3.4 and 3.5).
 
-In `lipschitz-q`, `Σ^H` is defined by "`M^{Q(x)}_x(u; r)` converges to a real number
+In `extensions`, `Σ^H` is defined by "`M^{Q(x)}_x(u; r)` converges to a real number
 `m ≥ Q(x)² |B₁|`", while the library compares the limit `M^{Q(x)}_x(u; 0+)`, taken in
 `[−∞, ∞]`, with `Q(x)² |B₁|`; the solution uses the existence of this limit (almost-monotonicity)
 and the fact that it is a real number where `u(x) = 0`.
@@ -203,8 +190,7 @@ in the file: `n ≥ 2`, `Ω` open (part of the definition) and connected where t
 and 9.3.
 
 **Degenerate parameters.** `n ≥ 2` is explicit. `C_V` is universally quantified, so no choice of
-it can make a claim easier; the non-vacuity check `challenge_model_cases` (in `main-theorem`) shows
-that the definition of variational solution is satisfied by explicit solutions with `C_V = 1`. Constants in the conclusions (`C` in
+it can make a claim easier. Constants in the conclusions (`C` in
 Theorem 7.2, the subsequence and the limit in Theorem 9.3) are existentially quantified with the
 required properties and the paper's dependence (`C = C(N₊, n)`). "For `ℋ^{n-1}`-a.e. `x ∈ A`" is
 an `ℋ^{n-1}`-null exceptional set. The integrals in the definitions and conclusions are of
@@ -212,10 +198,9 @@ bounded functions on bounded sets (Lipschitz `u`, Lipschitz or smooth compactly 
 fields), so no condition holds only because Lean assigns `0` to a non-integrable integral. The
 junk value of `limUnder` is excluded by asserting that `H_x(u; r) → H_x(u; 0+)` on `Σ^H`.
 
-### `main-theorem`
+### `paper-results`: Theorems 1.2, 8.6 and 8.7
 
-Theorem 1.2 (i)–(iv) as one conjunction, Theorem 8.6 and Theorem 8.7, plus the non-vacuity check
-below. Variants, all stated in the `Vocabulary.lean` docstring:
+Theorem 1.2 (i)–(iv) as one conjunction, Theorem 8.6 and Theorem 8.7. Variants, all stated in the `Vocabulary.lean` docstring:
 
 - (iii) and Theorem 8.7 use the body's form, with `Σ^H` and the unaveraged
   `H_x(u; r) = r^{-(n+1)} ∫_{∂B_r(x)} u²`; the introduction prints `Σ_**` and an averaged `H`, for
@@ -226,19 +211,14 @@ below. Variants, all stated in the `Vocabulary.lean` docstring:
 - the claims add the existence of `H_x(u; 0+)` on `Σ^H` and (Theorem 8.7) a Gauss–Green pair for
   `{u > 0}`.
 
-#### Non-vacuity check: `challenge_model_cases`
+**Not covered.** The challenges contain no non-vacuity checks: that explicit solutions such as
+`(y_1)⁺` and `|y_1|` satisfy the definitions is checked in the library
+(`InnerVariational.Sanity.model_cases`), not compared here. There is no negative test of the
+domain-variation identity (a pair such as `(2(y_n)⁺, χ_{u>0})`, which violates the free boundary
+condition and is not a variational solution), and no model computation of a reduced boundary or
+of a Laplacian measure.
 
-The half-plane solution `(y_n)⁺` and the two-plane solution `|y_n|`, with `χ = χ_{u>0}`, are
-variational solutions on `ℝⁿ` with `C_V = 1`; `0 ∉ Σ^H` for the first and `0 ∈ Σ^H` for the
-second; and `H_0(α(n)|y_n|; r) = 1` for `r > 0`. This guards against a vacuous definition of
-variational solution, a trivial `Σ^H`, and a wrong normalization of `α(n)` or of the sphere
-integrals. Its docstring labels it a sanity check: it is not a theorem of the paper.
-
-**Not covered.** There is no negative test of the domain-variation identity (a pair such as
-`(2(y_n)⁺, χ_{u>0})`, which violates the free boundary condition and is not a variational
-solution), and no model computation of a reduced boundary or of a Laplacian measure.
-
-### `sigma-h`
+### `paper-results`: Theorem 7.2
 
 Theorem 7.2 (1)–(2) with the paper's quantifier order (`∀ N₊, ∃ C, ∀ C_V u χ t`), and 7.2 (3).
 Variants: in (1)–(2) the solution is assumed on an open `Ω ⊇ B̄₁`, since `N_0(u; 1)` involves
@@ -248,7 +228,7 @@ Variants: in (1)–(2) the solution is assumed on an open `Ω ⊇ B̄₁`, since
 uses `−∞`); this does not matter, as `H_x(u; r) > 0` at points `x ∈ Σ^H` for small `r > 0`,
 and `N₊` is arbitrary.
 
-### `classical-compactness`
+### `paper-results`: Theorem 9.3
 
 Theorem 9.3 (= Theorem 1.3). The hypothesis is `sup_k ‖u_k‖_{C^{0,1}(B₁)} ≤ C` (Theorem 9.3
 writes `‖∇u_k‖_{C^{0,1}}`; we use the bound of Theorem 1.3). Classical solutions are defined as
@@ -258,14 +238,14 @@ in Definition 9.1, with
 convergence of the free boundaries and `L¹_loc` convergence of the positivity sets are written out
 with compact subsets of `B₁`. The claim adds the existence of `H_x(u; 0+)` on `Σ^H`.
 
-### `sperner`
+### `extensions`: Sperner's inequality
 
 Sperner's inequality (Math. Z. 134 (1973)) in the homogeneous form used in the proofs of Lemmas
 8.1 and 8.3, with the equality case. The `Sperner` library is Mathlib-only and its theorem is
 stated in the same Mathlib terms, so the solution is a direct application. This is a hard
 technical input rather than a theorem of the paper.
 
-### `lipschitz-q`
+### `extensions`: Lipschitz coefficient
 
 The results listed under "Lipschitz coefficient" above, as six challenge theorems (the blow-up
 item is split into the existence of the limit and its homogeneity), for a variational solution for a
@@ -286,6 +266,6 @@ Variants, all stated in the docstring:
 - the identification of `χ` is stated for a connected set on which `(u, χ)` is a solution near
   every point, and adds `χ = 1` a.e. in the case `u ≡ 0`.
 
-For `Q ≡ 1` the definitions reduce to those of the other workspaces (in the library:
+For `Q ≡ 1` the definitions reduce to those of `paper-results` (in the library:
 `isVariationalSolutionQ_one_iff`, `isViscositySolutionQ_one_iff`,
 `IsVariationalSolution.sigmaHQ_one`).

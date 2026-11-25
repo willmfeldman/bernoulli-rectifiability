@@ -187,7 +187,7 @@ theorem weakTendstoL2_of_tendsto_integral_norm_sub_sq {F : ℕ → α → E} {G 
 theorem WeakTendstoL2.restrict {F : ℕ → α → E} {G : α → E} (hw : WeakTendstoL2 μ F G)
     {s : Set α} (hs : MeasurableSet s) : WeakTendstoL2 (μ.restrict s) F G := by
   intro h hh
-  have hind : MemLp (s.indicator h) 2 μ := (memLp_indicator_iff_restrict hs).2 hh
+  have hind : MemLp (s.indicator h) 2 μ := (memLp_indicator_iff_restrict hs.nullMeasurableSet).2 hh
   have e : ∀ K : α → E, ∫ x, ⟪K x, s.indicator h x⟫ ∂μ = ∫ x, ⟪K x, h x⟫ ∂(μ.restrict s) := by
     intro K
     rw [← integral_indicator hs]

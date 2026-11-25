@@ -659,7 +659,7 @@ theorem integral_annulus_sq_inner_gradient_sub_le (hx : x ∈ closure {y | 0 < u
           F s from (hFeq s hs'').symm]
         refine mul_le_mul_of_nonneg_right ?_ hF0
         rw [hc₀, one_div]
-        refine inv_anti₀ (by positivity) ?_
+        refine inv_anti₀ (mul_pos hHs (pow_pos hs0 _)) ?_
         calc d.heightH s * s ^ (n + 2) = H s * s ^ (n + 2) := rfl
           _ ≤ (E * H s₂) * s₂ ^ (n + 2) :=
             mul_le_mul (hHle s hs'') (pow_le_pow_left₀ hs0.le hs''.2 _) (by positivity)

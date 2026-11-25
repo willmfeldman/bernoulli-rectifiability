@@ -60,7 +60,7 @@ blow-up sequence, and the classification of the blow-up (step 4, `eq_mul_max_of_
 -/
 
 open MeasureTheory Metric Set Filter Topology InnerProductSpace
-open scoped NNReal ENNReal RealInnerProductSpace ContDiff
+open scoped NNReal ENNReal RealInnerProductSpace ContDiff Pointwise
 
 @[expose] public noncomputable section
 

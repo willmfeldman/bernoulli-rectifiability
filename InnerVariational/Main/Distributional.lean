@@ -235,7 +235,7 @@ theorem reducedBoundary_pos_subset (hn : 2 ≤ n) (h : IsVariationalSolution Ω 
   by_contra hxf
   have hpair' : IsGaussGreenPair Ω (Ω ∩ {y | 0 < u y}) μ ν :=
     isGaussGreenPair_congr_ae h.isOpen.measurableSet hpair
-      (Filter.EventuallyEq.of_eq (by rw [← inter_assoc, inter_self]))
+      (Filter.EventuallyEqSet.of_eq (by rw [← inter_assoc, inter_self]))
   have hμ := Registry.IsGaussGreenPair.eq_hausdorffN_restrict hn h.isOpen
     h.isOpen_pos.measurableSet hpair'
   have hxf' : x ∉ frontier (Ω ∩ {y | 0 < u y}) := fun h' =>

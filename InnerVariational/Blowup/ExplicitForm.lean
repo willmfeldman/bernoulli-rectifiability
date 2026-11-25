@@ -229,7 +229,7 @@ theorem isPreconnected_ball_diff_closedBall_inter_inner_pos (ν : Rn n) {r₁ r�
   have hcont : ContinuousOn f (Ioo r₁ r₂ ×ˢ H) := by
     refine ContinuousOn.smul
       (continuousOn_fst.div (continuous_norm.comp continuous_snd).continuousOn
-        fun p hp => norm_ne_zero_iff.2 (hne _ hp.2)) continuousOn_snd
+        fun p (hp : p ∈ Ioo r₁ r₂ ×ˢ H) => norm_ne_zero_iff.2 (hne _ hp.2)) continuousOn_snd
   have himage : f '' (Ioo r₁ r₂ ×ˢ H) = (ball (0 : Rn n) r₂ \ closedBall 0 r₁) ∩ H := by
     ext x
     constructor

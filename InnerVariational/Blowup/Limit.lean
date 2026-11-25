@@ -128,7 +128,7 @@ theorem exists_subseq_limit_data (v : ℕ → Rn n → ℝ) {C N : ℝ}
     intro k
     calc ∫ y in A, ‖gradient (v k) y‖ ^ 2 ≤ ∫ y in B, ‖gradient (v k) y‖ ^ 2 :=
           setIntegral_mono_set (MemLp.integrable_norm_sq (hgB k))
-            (Eventually.of_forall fun y => by positivity) hAB.eventuallyLE
+            (Eventually.of_forall fun y => by positivity) hAB.eventuallySubset
       _ ≤ ∫ y in B, (v k y ^ 2 + ‖gradient (v k) y‖ ^ 2) := by
           have hi : IntegrableOn (fun y => v k y ^ 2 + ‖gradient (v k) y‖ ^ 2) B :=
             (hvB k).integrable_sq.add (MemLp.integrable_norm_sq (hgB k))
@@ -154,7 +154,7 @@ theorem exists_subseq_limit_data (v : ℕ → Rn n → ℝ) {C N : ℝ}
     refine squeeze_zero (fun k => setIntegral_nonneg hAm fun y _ => sq_nonneg _)
       (fun k => ?_) hconv
     exact setIntegral_mono_set ((hvB _).sub hFB).integrable_sq
-      (Eventually.of_forall fun y => sq_nonneg _) hAB.eventuallyLE
+      (Eventually.of_forall fun y => sq_nonneg _) hAB.eventuallySubset
   -- `⟪∇v_k, y⟫ → ⟪∇v, y⟫` strongly in `L²(A)` (vanishing Euler defect + weak Euler identity).
   have hGiA : MemLp (fun y => ⟪G y, y⟫) 2 (volume.restrict A) :=
     memLp_inner_id_of_subset_ball hAm hAB hGA
@@ -237,7 +237,7 @@ theorem eq_one_of_renormalized (v : ℕ → Rn n → ℝ) {C N c₀ : ℝ} (hN :
     refine squeeze_zero (fun k => setIntegral_nonneg hAm fun y _ => sq_nonneg _)
       (fun k => ?_) hconv
     exact setIntegral_mono_set ((hvB _).sub hFB).integrable_sq
-      (Eventually.of_forall fun y => sq_nonneg _) hAB.eventuallyLE
+      (Eventually.of_forall fun y => sq_nonneg _) hAB.eventuallySubset
   -- `v ≢ 0` on `A` (the mass bound).
   have hv0 : ¬ F =ᵐ[volume.restrict A] 0 := by
     intro h0

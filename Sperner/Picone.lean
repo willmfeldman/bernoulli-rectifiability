@@ -10,6 +10,10 @@ public import Sperner.Radial
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Inner
 import Mathlib.Analysis.Calculus.Rademacher
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.Deriv.Inv
 
 /-!
 # Picone's identity and the Gaussian Poincaré inequality on cones
@@ -188,7 +192,7 @@ lemma isOneHomogeneous_coneWeight (e : EuclideanSpace ℝ (Fin n)) {c : ℝ} :
 lemma lipschitzWith_coneWeight (e : EuclideanSpace ℝ (Fin n)) {c : ℝ} (hc : 0 ≤ c) :
     LipschitzWith (‖e‖₊ + c.toNNReal) (coneWeight e c) := by
   refine LipschitzWith.of_dist_le_mul fun x y => ?_
-  rw [Real.dist_eq, dist_eq_norm, NNReal.coe_add, coe_nnnorm, Real.coe_toNNReal _ hc]
+  rw [Real.dist_eq, dist_eq_norm, NNReal.coe_add, coe_nnNorm, Real.coe_toNNReal _ hc]
   have h1 : |⟪x, e⟫ - ⟪y, e⟫| ≤ ‖e‖ * ‖x - y‖ := by
     rw [← inner_sub_left]
     exact (abs_real_inner_le_norm _ _).trans (by rw [mul_comm])

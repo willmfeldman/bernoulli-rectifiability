@@ -402,7 +402,7 @@ theorem setIntegral_sq_inner_gradient_add_le (hu : LipschitzWith L u) {x : Rn n}
     exact h.trans Hₓ
   have hf_le : ∫ y in annulus 2 9, (⟪gradient u y, y⟫ - N₀ * u y) ^ 2 ≤ δ :=
     (setIntegral_mono_set hf (Eventually.of_forall fun _ => sq_nonneg _)
-      hsub.eventuallyLE).trans H₀
+      hsub.eventuallySubset).trans H₀
   have hsplit := setIntegral_sq_add_le (S := annulus 2 9)
     (f := fun y => ⟪gradient u y, y⟫ - N₀ * u y)
     (g := fun y => -(⟪gradient u y, y + -x⟫ - Nₓ * u y)) (hf.mono_set hsub)

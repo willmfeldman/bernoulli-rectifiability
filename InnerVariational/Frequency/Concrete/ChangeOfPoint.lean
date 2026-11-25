@@ -215,7 +215,7 @@ theorem frequencyN_change_of_point_le (hx : x ∈ closure {y | 0 < u y}) {r : �
     rw [mem_ball] at hz ⊢; linarith [dist_triangle z y x, hσ.1]
   have hGy_le : ∫ z in ball y ρ, ‖gradient u z‖ ^ 2 ≤ Gx :=
     setIntegral_mono_set (h.integrableOn_norm_gradient_sq hballσ)
-      (.of_forall fun z => sq_nonneg _) hsubσ.eventuallyLE
+      (.of_forall fun z => sq_nonneg _) hsubσ.eventuallySubset
   -- `H_x(r) ≤ K' H_y(ρ)`
   have hlowH := h.heightH_le_change_of_point hx hr hΩ hM hN hy
   have hK' := heightHChangeConst'_pos n Np

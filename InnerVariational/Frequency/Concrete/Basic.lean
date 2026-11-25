@@ -19,6 +19,7 @@ public import InnerVariational.Basic.SphereIntegral
 import InnerVariational.Basic.Polar
 public import InnerVariational.Frequency.Abstract
 import InnerVariational.Basic.LipschitzFTC
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
 # The frequency formula for a variational solution (Lemmas 4.1–4.5)
@@ -424,7 +425,8 @@ theorem integral_annulus_sq_inner_gradient_sub_le (hx : x ∈ closure {y | 0 < u
         rw [show d.sphRad s - 2 * d.frequencyN s * d.sphMix s + d.frequencyN s ^ 2 * d.sphSq s =
           Q s from (hQeq s hs'').symm]
         refine mul_le_mul_of_nonneg_right ?_ hQ0
-        refine div_le_div_of_nonneg_left zero_le_two (by positivity) ?_
+        refine div_le_div_of_nonneg_left zero_le_two
+          (mul_pos hHs (pow_pos hs0 _)) ?_
         rw [mul_comm]
         exact mul_le_mul (pow_le_pow_left₀ hs0.le hs''.2 _)
           (hmonoH ⟨hts.trans hs''.1, hs''.2⟩ ⟨hts.trans hs, le_rfl⟩ hs''.2) hHs.le (by positivity)

@@ -8,6 +8,8 @@ module
 public import Sperner.Basic
 import Mathlib.Analysis.Calculus.Rademacher
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
+import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-!
 # Polarization (two-point rearrangement) with respect to hyperplanes through the origin

@@ -16,17 +16,17 @@ project:
   license: "Apache-2.0"
   language: "Lean"
   theorem_prover: "Lean 4"
-  lean_toolchain: "leanprover/lean4:v4.35.0-rc3"
-  mathlib: "v4.35.0-rc3"
+  lean_toolchain: "leanprover/lean4:v4.36.0"
+  mathlib: "v4.36.0"
   dependencies:
     - name: "gmt-foundations"
       repository: "https://github.com/willmfeldman/gmt-foundations"
-      version: "v0.3.0"
-      commit: "45847e7fce2ff1c78a19a048befc3c418dd8b1fb"
+      version: "v0.4.0"
+      commit: "d23e1de99448e02d9aa020c302cc00efbbcc7689"
     - name: "elliptic-bernoulli-foundations"
       repository: "https://github.com/willmfeldman/elliptic-bernoulli-foundations"
-      version: "v0.4.0"
-      commit: "07a60a6f1849d6af6aff34561bcad2fbc1801190"
+      version: "v0.6.0"
+      commit: "902f2247b0649baa031e0a1c6aa63489090df62f"
 
 source:
   reference: >-
@@ -66,15 +66,15 @@ automation:
 
 # Headline theorems. `lean_name` is the hypothesis-discharged library theorem; `challenge_theorem`
 # is the matching theorem of the standalone challenge workspace, whose Vocabulary.lean restates
-# the claim in Mathlib vocabulary only. Targets of kind `sanity-check` are certified by their
-# challenge workspace alone and have no library `lean_name`.
+# the claim in Mathlib vocabulary only. Targets of kind `sanity-check` are non-vacuity checks of the
+# definitions: they have a library `lean_name` and no challenge workspace.
 targets:
   - id: "main-theorem"
     title: "Structure of the free boundary of a variational solution (Theorem 1.2)"
     kind: "headline-theorem"
     lean_name: "InnerVariational.Statements.main_theorem"
     lean_file: "InnerVariational/Statements/Main.lean"
-    challenge: "challenges/main-theorem"
+    challenge: "challenges/paper-results"
     challenge_theorem: "challenge_main_theorem"
     source: "Kriventsov–Weiss, Theorem 1.2 (i)–(iv)."
     statement: >-
@@ -93,7 +93,7 @@ targets:
     kind: "headline-theorem"
     lean_name: "InnerVariational.Statements.chi_eq_indicator"
     lean_file: "InnerVariational/Statements/Main.lean"
-    challenge: "challenges/main-theorem"
+    challenge: "challenges/paper-results"
     challenge_theorem: "challenge_chi_eq_indicator"
     source: "Kriventsov–Weiss, Theorem 8.6."
     statement: >-
@@ -105,7 +105,7 @@ targets:
     kind: "headline-theorem"
     lean_name: "InnerVariational.Statements.laplacian_measure_eq"
     lean_file: "InnerVariational/Statements/Main.lean"
-    challenge: "challenges/main-theorem"
+    challenge: "challenges/paper-results"
     challenge_theorem: "challenge_laplacian_measure_eq"
     source: "Kriventsov–Weiss, Theorem 8.7."
     statement: >-
@@ -119,7 +119,7 @@ targets:
     kind: "headline-theorem"
     lean_name: "InnerVariational.Statements.sigmaH_main"
     lean_file: "InnerVariational/Statements/Main.lean"
-    challenge: "challenges/sigma-h"
+    challenge: "challenges/paper-results"
     challenge_theorem: "challenge_sigmaH_main"
     source: "Kriventsov–Weiss, Theorem 7.2 (1)–(2)."
     statement: >-
@@ -137,7 +137,7 @@ targets:
     kind: "headline-theorem"
     lean_name: "InnerVariational.Statements.sigmaH_main_frequency"
     lean_file: "InnerVariational/Statements/Main.lean"
-    challenge: "challenges/sigma-h"
+    challenge: "challenges/paper-results"
     challenge_theorem: "challenge_sigmaH_main_frequency"
     source: "Kriventsov–Weiss, Theorem 7.2 (3)."
     statement: >-
@@ -149,7 +149,7 @@ targets:
     kind: "headline-theorem"
     lean_name: "InnerVariational.Statements.classical_compactness"
     lean_file: "InnerVariational/Statements/Applications.lean"
-    challenge: "challenges/classical-compactness"
+    challenge: "challenges/paper-results"
     challenge_theorem: "challenge_classical_compactness"
     source: "Kriventsov–Weiss, Theorem 9.3 (= Theorem 1.3)."
     statement: >-
@@ -161,38 +161,24 @@ targets:
       countably ℋ^{n-1}-rectifiable with locally finite measure, with the Laplacian formula of
       Theorem 8.7.
 
-  - id: "sperner"
-    title: "Sperner's inequality for homogeneous harmonic functions, with the equality case"
-    kind: "technical-input"
-    lean_name: "Sperner.sperner_half_volume"
-    lean_file: "Sperner/Main.lean"
-    challenge: "challenges/sperner"
-    challenge_theorem: "challenge_sperner_half_volume"
-    source: >-
-      E. Sperner, Jr., Zur Symmetrisierung von Funktionen auf Sphären, Math. Z. 134 (1973),
-      317–327; used in the proofs of Lemmas 8.1 and 8.3 of Kriventsov–Weiss.
-    statement: >-
-      Let n ≥ 2 and let u ≥ 0 be Lipschitz and 1-homogeneous on ℝⁿ, harmonic on a connected
-      component U of {u > 0}. Then |U ∩ B₁| ≥ |B₁|/2, and equality holds only if U is a
-      half-space {y·e > 0} and u = a (y·e) on U for some unit vector e and a > 0.
-
   - id: "model-cases"
     title: "Model solutions (non-vacuity check)"
     kind: "sanity-check"
-    challenge: "challenges/main-theorem"
-    challenge_theorem: "challenge_model_cases"
+    lean_name: "InnerVariational.Sanity.model_cases"
+    lean_file: "InnerVariational/Statements/Sanity.lean"
     source: "The one-dimensional solutions of Kriventsov–Weiss §3.1, extended to ℝⁿ."
     statement: >-
-      (y_n)⁺ and |y_n|, each with χ = χ_{u>0}, are variational solutions on ℝⁿ with constant 1;
-      0 ∉ Σ^H for (y_n)⁺ and 0 ∈ Σ^H for |y_n|; and H_0(α(n)|y_n|; r) = 1 for every r > 0.
-      This guards against vacuous definitions; it is not a theorem of the paper.
+      (y_1)⁺ and |y_1|, each with χ = χ_{u>0}, are variational solutions on ℝⁿ with constant 1;
+      0 ∉ Σ^H for (y_1)⁺ and 0 ∈ Σ^H for |y_1|; and H_0(α(n)|y_1|; r) = 1 for every r > 0.
+      This guards against vacuous definitions; it is not a theorem of the paper, and it is
+      checked in the library (not compared in a challenge workspace).
 
   - id: "sigma-h-density-lipschitz"
     title: "Density characterization of Σ^H, Lipschitz coefficient"
     kind: "headline-theorem"
     lean_name: "InnerVariational.IsVariationalSolutionQ.mem_sigmaHQ_iff_frontier_inter"
     lean_file: "InnerVariational/Statements/LipschitzQ.lean"
-    challenge: "challenges/lipschitz-q"
+    challenge: "challenges/extensions"
     challenge_theorem: "challenge_sigmaHQ_density"
     source: >-
       Kriventsov–Weiss, Section 6 and Proposition 3.5 (the form of Σ^H in the introduction),
@@ -209,7 +195,7 @@ targets:
     kind: "headline-theorem"
     lean_name: "InnerVariational.IsVariationalSolutionQ.closure_sigmaHQ_inter_subset"
     lean_file: "InnerVariational/Statements/LipschitzQ.lean"
-    challenge: "challenges/lipschitz-q"
+    challenge: "challenges/extensions"
     challenge_theorem: "challenge_sigmaHQ_closed"
     source: "Kriventsov–Weiss, Section 6, extended to a Lipschitz coefficient."
     statement: >-
@@ -220,7 +206,7 @@ targets:
     kind: "headline-theorem"
     lean_name: "InnerVariational.IsVariationalSolutionQ.isViscositySolutionQ_diff_sigmaHQ"
     lean_file: "InnerVariational/Statements/LipschitzQ.lean"
-    challenge: "challenges/lipschitz-q"
+    challenge: "challenges/extensions"
     challenge_theorem: "challenge_viscosityQ"
     source: "Kriventsov–Weiss, Lemma 8.3, extended to a Lipschitz coefficient."
     statement: >-
@@ -232,7 +218,7 @@ targets:
     kind: "headline-theorem"
     lean_name: "InnerVariational.IsVariationalSolutionQ.exists_blowup_limit"
     lean_file: "InnerVariational/Statements/LipschitzQ.lean"
-    challenge: "challenges/lipschitz-q"
+    challenge: "challenges/extensions"
     challenge_theorem: "challenge_blowup_limitQ"
     source: >-
       Kriventsov–Weiss, the rescaling (3.6) and the first paragraph of the proof of Theorem 9.3,
@@ -248,7 +234,7 @@ targets:
     kind: "headline-theorem"
     lean_name: "InnerVariational.IsVariationalSolutionQ.blowup_homogeneous"
     lean_file: "InnerVariational/Statements/LipschitzQ.lean"
-    challenge: "challenges/lipschitz-q"
+    challenge: "challenges/extensions"
     challenge_theorem: "challenge_blowup_homogeneousQ"
     source: "Kriventsov–Weiss, Proposition 3.4 (last claim), extended to a Lipschitz coefficient."
     statement: >-
@@ -260,7 +246,7 @@ targets:
     kind: "headline-theorem"
     lean_name: "InnerVariational.Singular.chi_eq_indicator_of_localQ"
     lean_file: "InnerVariational/Statements/LipschitzQ.lean"
-    challenge: "challenges/lipschitz-q"
+    challenge: "challenges/extensions"
     challenge_theorem: "challenge_chi_eq_indicatorQ"
     source: "Kriventsov–Weiss, Theorem 8.6, extended to a Lipschitz coefficient."
     statement: >-
@@ -269,6 +255,21 @@ targets:
       V and 0 < c ≤ Q ≤ C' there. Then either u ≡ 0 on U and χ = 1 a.e. on U, or χ = χ_{u>0}
       a.e. on U.
 
+  - id: "sperner"
+    title: "Sperner's inequality for homogeneous harmonic functions, with the equality case"
+    kind: "technical-input"
+    lean_name: "Sperner.sperner_half_volume"
+    lean_file: "Sperner/Main.lean"
+    challenge: "challenges/extensions"
+    challenge_theorem: "challenge_sperner_half_volume"
+    source: >-
+      E. Sperner, Jr., Zur Symmetrisierung von Funktionen auf Sphären, Math. Z. 134 (1973),
+      317–327; used in the proofs of Lemmas 8.1 and 8.3 of Kriventsov–Weiss.
+    statement: >-
+      Let n ≥ 2 and let u ≥ 0 be Lipschitz and 1-homogeneous on ℝⁿ, harmonic on a connected
+      component U of {u > 0}. Then |U ∩ B₁| ≥ |B₁|/2, and equality holds only if U is a
+      half-space {y·e > 0} and u = a (y·e) on U for some unit vector e and a > 0.
+
 comparator:
   external_challenges:
     directory: "challenges"
@@ -276,43 +277,27 @@ comparator:
       Standalone comparator challenge workspaces. Vocabulary.lean and Challenge.lean import
       Mathlib only (Challenge.lean inlines Vocabulary.lean); Solution.lean imports Vocabulary and
       InnerVariational (or Sperner) and proves the same statements.
-    toolchain: "leanprover/lean4:v4.35.0-rc3"
-    mathlib: "v4.35.0-rc3"
+    toolchain: "leanprover/lean4:v4.36.0"
+    mathlib: "v4.36.0"
     permitted_axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_revision: "fd5d5bcf14177b187f66d4502071268d877887c3"
-    lean4export_revision: "66f1fb4bc256072069767fce52d39480e4524869"
-    landrun_revision: "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4"
+    engine: "lake comparator"
     entries:
-      - id: "main-theorem"
-        path: "challenges/main-theorem"
+      - id: "paper-results"
+        path: "challenges/paper-results"
         theorem_names:
           - "challenge_main_theorem"
           - "challenge_chi_eq_indicator"
           - "challenge_laplacian_measure_eq"
-          - "challenge_model_cases"
-        checks: >-
-          Theorems 1.2, 8.6 and 8.7 with the variational-solution notion, Σ^H, the reduced
-          boundary, rectifiability and the Laplacian measure all written out in Mathlib
-          vocabulary, plus a non-vacuity check (not coverage): the model solutions satisfy the
-          definitions and Σ^H separates them.
-      - id: "sigma-h"
-        path: "challenges/sigma-h"
-        theorem_names:
           - "challenge_sigmaH_main"
           - "challenge_sigmaH_main_frequency"
-        checks: "Theorem 7.2 (1)–(3) in Mathlib vocabulary."
-      - id: "classical-compactness"
-        path: "challenges/classical-compactness"
-        theorem_names:
           - "challenge_classical_compactness"
-        checks: "Theorem 9.3 = 1.3, with the classical-solution notion inlined."
-      - id: "sperner"
-        path: "challenges/sperner"
-        theorem_names:
-          - "challenge_sperner_half_volume"
-        checks: "Sperner's inequality with the equality case (the library is Mathlib-only)."
-      - id: "lipschitz-q"
-        path: "challenges/lipschitz-q"
+        checks: >-
+          The numbered results of the paper: Theorems 1.2, 8.6 and 8.7 with the
+          variational-solution notion, Σ^H, the reduced boundary, rectifiability and the
+          Laplacian measure written out in Mathlib vocabulary; Theorem 7.2 (1)–(3); Theorem
+          9.3 = 1.3, with the classical-solution notion inlined.
+      - id: "extensions"
+        path: "challenges/extensions"
         theorem_names:
           - "challenge_sigmaHQ_density"
           - "challenge_sigmaHQ_closed"
@@ -320,11 +305,13 @@ comparator:
           - "challenge_blowup_limitQ"
           - "challenge_blowup_homogeneousQ"
           - "challenge_chi_eq_indicatorQ"
+          - "challenge_sperner_half_volume"
         checks: >-
-          The results proved for a Lipschitz coefficient Q (Σ^H, the viscosity property, blow-up
-          limits and their homogeneity, the identification of χ), with variational and viscosity
-          solutions for Q and the frozen-coefficient Weiss energy written out in Mathlib
-          vocabulary.
+          Results beyond the paper: those proved for a Lipschitz coefficient Q (Σ^H, the
+          viscosity property, blow-up limits and their homogeneity, the identification of χ),
+          with variational and viscosity solutions for Q and the frozen-coefficient Weiss
+          energy written out in Mathlib vocabulary; and Sperner's inequality with the equality
+          case (the Sperner library is Mathlib-only).
 
 ci:
   workflow: ".github/workflows/ci.yml"

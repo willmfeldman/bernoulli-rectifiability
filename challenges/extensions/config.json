@@ -7,7 +7,8 @@
     "challenge_viscosityQ",
     "challenge_blowup_limitQ",
     "challenge_blowup_homogeneousQ",
-    "challenge_chi_eq_indicatorQ"
+    "challenge_chi_eq_indicatorQ",
+    "challenge_sperner_half_volume"
   ],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
   "enable_nanoda": false

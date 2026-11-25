@@ -8,6 +8,7 @@ module
 public import InnerVariational.Registry.Sobolev
 public import InnerVariational.Basic.SphereIntegral
 import Mathlib.Order.CompletePartialOrder
+import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Analysis.InnerProductSpace.Laplacian
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import GMTFoundations.Defs.Calculus

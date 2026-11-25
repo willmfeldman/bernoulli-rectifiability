@@ -2,8 +2,12 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
+    "challenge_main_theorem",
+    "challenge_chi_eq_indicator",
+    "challenge_laplacian_measure_eq",
     "challenge_sigmaH_main",
-    "challenge_sigmaH_main_frequency"
+    "challenge_sigmaH_main_frequency",
+    "challenge_classical_compactness"
   ],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
   "enable_nanoda": false

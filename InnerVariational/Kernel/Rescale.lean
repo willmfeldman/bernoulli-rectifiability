@@ -96,7 +96,7 @@ theorem integral_comp_similarity (F : Rn n → ℝ) (x : Rn n) {r : ℝ} (hr : 0
 /-- An a.e. property transfers along a similarity. -/
 theorem ae_comp_similarity {p : Rn n → Prop} (h : ∀ᵐ z, p z) (x : Rn n) {r : ℝ} (hr : 0 < r)
     (Q : Rn n ≃ₗᵢ[ℝ] Rn n) : ∀ᵐ y, p (x + r • Q y) := by
-  have hA : Measure.QuasiMeasurePreserving (fun y : Rn n => x + r • Q y) volume volume :=
+  have hA : MeasureTheory.QuasiMeasurePreserving (fun y : Rn n => x + r • Q y) volume volume :=
     (measurePreserving_add_left volume x).quasiMeasurePreserving.comp
       ((Measure.quasiMeasurePreserving_smul volume hr.ne').comp
         Q.measurePreserving.quasiMeasurePreserving)
@@ -170,7 +170,8 @@ theorem comp_similarity (h : IsVariationalSolutionQ Ω C Q u χ) (x : Rn n) {r :
       innerVariationQ_eq_zero := ?_ }
   · -- `C²` on the positivity set
     have hAd : ContDiff ℝ 2 A := contDiff_const.add (T.contDiff.const_smul r)
-    refine (h.contDiffOn.comp hAd.contDiffOn fun y hy => ⟨hy.1, (hpos y).1 hy.2⟩).div_const r
+    refine (h.contDiffOn.comp hAd.contDiffOn fun y (hy : y ∈ A ⁻¹' Ω ∩ {y | 0 < u (A y) / r}) =>
+      ⟨hy.1, (hpos y).1 hy.2⟩).div_const r
   · -- Lipschitz bound
     intro y ρ hρ
     have hball : ball (A y) (r * ρ) ⊆ Ω := by

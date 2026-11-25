@@ -1,0 +1,170 @@
+# Entry metadata for the `paper-results` workspace (format: mathlib-initiative formalization.yaml v0.4).
+# The root formalization.yaml keeps its own schema for the repository's checkers.
+# Keep comments outside block scalars (`>-`); anything inside one becomes public text.
+
+version: v0.4
+
+project:
+  name: "Rectifiability, finite Hausdorff measure and compactness for non-minimizing Bernoulli free boundaries: the numbered results of Kriventsov–Weiss"
+  description: >-
+    A Lean 4 formalization of the numbered results of Kriventsov and
+    Weiss on variational solutions (u, χ) of the one-phase Bernoulli
+    free boundary problem in every dimension n ≥ 2. Variational
+    solutions are critical points, with respect to domain variations, of
+    the Alt–Caffarelli energy ∫(|∇u|² + χ), which need not be
+    minimizers: u ≥ 0 is Lipschitz and C² in {u > 0}, χ takes values in
+    {0, 1} with χ ≥ χ_{u>0} almost everywhere, and the first domain
+    variation of the energy vanishes for every Lipschitz compactly
+    supported vector field. The main theorem (Theorem 1.2) states, on a
+    domain Ω, that either u ≡ 0 or χ = χ_{u>0} almost everywhere; that
+    the free boundary Ω ∩ ∂{u > 0} is countably ℋ^{n-1}-rectifiable with
+    locally finite ℋ^{n-1}-measure; that Δu = ℋ^{n-1}⌊∂*{u>0} +
+    2α(n)√(H_x(u; 0+)) ℋ^{n-1}⌊Σ^H in the sense of distributions, where
+    ∂* is De Giorgi's reduced boundary and Σ^H the set of points of
+    highest density; and that at ℋ^{n-1}-almost every point of the free
+    boundary outside the reduced boundary the solution is asymptotically
+    a two-plane solution. Theorem 8.6 identifies χ on a domain, and
+    Theorem 8.7 identifies the Laplacian measure on an open set,
+    together with the existence of a Gauss–Green pair for {u > 0}.
+    Theorem 7.2 states that for every bound N₊ there is a constant C =
+    C(N₊, n) such that, for every variational solution on a
+    neighbourhood of the closed unit ball with frequency N_0(u; 1) ≤ N₊,
+    if 0 ∈ Σ^H_t then the s-neighbourhoods of Σ^H_t ∩ B_{1/100} have
+    volume at most C s for t ≤ s ≤ 1, and, when 0 ∈ Σ^H, Σ^H ∩ B_{1/100}
+    has ℋ^{n-1}-measure at most C and is countably ℋ^{n-1}-rectifiable;
+    and that the frequency N_x(u; r) tends to 1 as r → 0+ at
+    ℋ^{n-1}-almost every point of Σ^H. Its proof is the Naber–Valtorta
+    covering argument with the discrete and rectifiable Reifenberg
+    theorems. Theorem 9.3 (= Theorem 1.3) concerns classical solutions
+    on the unit ball B₁: nonnegative functions, harmonic in {u > 0},
+    whose free boundary is locally a smooth hypersurface on which |∇u| =
+    1. If a sequence of classical solutions is bounded and uniformly
+    Lipschitz on B₁, then along a subsequence it converges locally
+    uniformly to a limit u such that (u, χ_{u>0}) is a variational
+    solution; the free boundaries converge locally in the Hausdorff
+    sense and the positivity sets in L¹_loc, unless u ≡ 0; α(n)√(H_x(u;
+    0+)) ≤ 1 at ℋ^{n-1}-almost every point of Σ^H; and the free boundary
+    of the limit is countably ℋ^{n-1}-rectifiable with locally finite
+    ℋ^{n-1}-measure, with the Laplacian formula of Theorem 8.7. Every
+    notion, including the variational- and classical-solution
+    properties, the monotonicity quantities, the frequency, Σ^H, the
+    reduced boundary and the distributional Laplacian, is written out
+    from Mathlib definitions.
+  authors: ["William M. Feldman"]
+  responsible_maintainers: ["William M. Feldman"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.AP"]
+  msc2020: ["35R35", "49Q05", "49Q20", "28A75"]
+
+sources:
+  - title: "Rectifiability, finite Hausdorff measure, and compactness for non-minimizing Bernoulli free boundaries"
+    authors: ["Dennis Kriventsov", "Georg S. Weiss"]
+    type: paper
+    id: "doi:10.1002/cpa.22226"
+    location: "Theorems 1.2, 7.2, 8.6, 8.7 and 9.3 = 1.3 (arXiv:2306.10131v2); classical solutions as in Definition 9.1"
+    relationship: formalizes
+    note: >-
+      Formalizes Theorems 1.2 (i)–(iv), 7.2 (1)–(3), 8.6, 8.7 and 9.3 (=
+      Theorem 1.3) of arXiv version 2 for variational solutions in every
+      dimension n ≥ 2. Theorem 1.2 (iii) and Theorem 8.7 are stated in
+      the form of the body of the paper (the set Σ^H and the unaveraged
+      height H_x(u; r)), for which α(n) is normalized; the second
+      display of Theorem 1.2 (iv) carries the factor √(H_x(u; r))
+      supplied by Lemma 8.5 (1). Theorem 7.2 keeps the paper's
+      quantifier order (for every N₊ there is C for all solutions); in
+      (1)–(2) the solution is assumed on an open set containing the
+      closed unit ball, since the hypothesis N_0(u; 1) ≤ N₊ involves the
+      values of u on the unit sphere. Theorem 9.3 uses classical
+      solutions as in Definition 9.1 and the uniform Lipschitz bound of
+      Theorem 1.3. The differences are listed under fidelity.
+
+related_formalizations: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus", "Claude Sonnet"]
+      framework: "Claude Code"
+  notes: >-
+    The Lean proofs were written by AI coding agents (Claude, by Anthropic)
+    under the author's mathematical direction and review. The theorem
+    statements, definitions and proof routes were reviewed by the author;
+    correctness rests on Lean's kernel check and the comparator challenges.
+
+review:
+  status: "author-verified"
+  notes: >-
+    The author reviewed the definitions and the statements of the compared
+    theorems against Kriventsov–Weiss, including every difference from the
+    printed statements recorded under fidelity, and the proof route against
+    the paper. The proofs are checked by Lean's kernel and by the comparator
+    challenges in the repository.
+
+fidelity:
+  divergences: >-
+    Theorems 1.2, 8.6 and 8.7: Theorem 1.2 (iii) is printed in the
+    introduction with a set Σ_** and an averaged height; the statement
+    here uses the body's form (Theorem 8.7), with Σ^H and the unaveraged
+    H_x(u; r) = r^{-(n+1)} ∫_{∂B_r(x)} u² dℋ^{n-1}, for which α(n) is
+    normalized. The second display of Theorem 1.2 (iv) is printed
+    without the factor √(H_x(u; r)) in front of α(n)|(y − x)·ν|; the
+    factor is needed (for u = 2α(n)|y_n|, χ ≡ 1, the printed ratio stays
+    bounded below) and is included. The statements also assert two facts
+    the paper uses without listing them in the theorems: the limit
+    H_x(u; 0+) exists at every point of Σ^H, and {u > 0} has a
+    Gauss–Green pair (locally finite perimeter) in Ω, so that the
+    reduced boundary is defined by a genuine perimeter measure. The
+    reduced boundary is defined from a Gauss–Green pair (a Radon measure
+    and a unit normal field) rather than from the BV derivative of
+    χ_{u>0}. Sphere integrals are taken against the normalized Hausdorff
+    measure ℋ^{n-1}, and "for ℋ^{n-1}-a.e. x ∈ A" means an ℋ^{n-1}-null
+    exceptional set. Theorem 7.2: in (1)–(2) the solution is assumed on
+    an open set Ω containing the closed unit ball, not only on B₁, while
+    Σ^H and Σ^H_t are still taken relative to B₁: the hypothesis N_0(u;
+    1) ≤ N₊ involves ∫_{∂B₁} u², which a solution on the open ball does
+    not constrain, and with independently prescribed boundary values the
+    printed bound fails (u = |Re z^k| in B₁ ⊆ ℝ², χ ≡ 1, with large
+    constant boundary values). B_{1/100}(x) is read as B_{1/100},
+    centred at 0. The neighbourhood bound (1) is stated for t ≤ s ≤ 1
+    rather than for all s ≥ t (for large s the volume grows like sⁿ).
+    The case t = 0 is stated with Σ^H, and there the neighbourhood bound
+    is claimed for all 0 < s ≤ 1. The frequency is set to 0 where H_x(u;
+    r) = 0 (the paper uses −∞); this does not affect the statements,
+    since H_x(u; r) > 0 at points of Σ^H and N₊ is arbitrary. Theorem
+    9.3: it prints the hypothesis sup_k ‖∇u_k‖_{C^{0,1}(B₁)} < ∞; the
+    statement here uses the bound sup_k ‖u_k‖_{C^{0,1}(B₁)} ≤ C of
+    Theorem 1.3, as |u_k| ≤ C and u_k C-Lipschitz on B₁ with one
+    constant C, and the limit is a variational solution with constant
+    C_V = C. Theorem 1.3 is printed with Σ_** and an averaged height;
+    the statement uses the form of Theorem 9.3, with Σ^H and the
+    unaveraged height. "The free boundary is locally a smooth graph" is
+    stated as "locally the zero set of a smooth function with
+    nonvanishing gradient". Local Hausdorff convergence of the free
+    boundaries and L¹_loc convergence of the positivity sets are written
+    out with compact subsets of B₁. The statement also asserts that
+    H_x(u; r) → H_x(u; 0+) at every point of Σ^H, so that H_x(u; 0+) is
+    not a junk value. The reduced boundary is defined from a Gauss–Green
+    pair.
+
+status:
+  main_results:
+    - declaration: "challenge_main_theorem"
+      file: "challenges/paper-results/Challenge.lean"
+      comparator_config: "challenges/paper-results/config.json"
+    - declaration: "challenge_chi_eq_indicator"
+      file: "challenges/paper-results/Challenge.lean"
+      comparator_config: "challenges/paper-results/config.json"
+    - declaration: "challenge_laplacian_measure_eq"
+      file: "challenges/paper-results/Challenge.lean"
+      comparator_config: "challenges/paper-results/config.json"
+    - declaration: "challenge_sigmaH_main"
+      file: "challenges/paper-results/Challenge.lean"
+      comparator_config: "challenges/paper-results/config.json"
+    - declaration: "challenge_sigmaH_main_frequency"
+      file: "challenges/paper-results/Challenge.lean"
+      comparator_config: "challenges/paper-results/config.json"
+    - declaration: "challenge_classical_compactness"
+      file: "challenges/paper-results/Challenge.lean"
+      comparator_config: "challenges/paper-results/config.json"

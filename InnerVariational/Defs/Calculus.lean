@@ -8,6 +8,7 @@ module
 public import InnerVariational.Basic.Setup
 public import GMTFoundations.Defs.Calculus
 public import Mathlib.Analysis.InnerProductSpace.Laplacian
+import Mathlib.Analysis.Calculus.ContDiff.RCLike
 
 /-!
 # Calculus vocabulary: divergence, test functions, test fields

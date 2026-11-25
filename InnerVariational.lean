@@ -155,6 +155,7 @@ public import InnerVariational.Sobolev.WeakGradient
 public import InnerVariational.Statements.Applications
 public import InnerVariational.Statements.LipschitzQ
 public import InnerVariational.Statements.Main
+public import InnerVariational.Statements.Sanity
 public import InnerVariational.Vendor.Analysis.BVCompactness
 public import InnerVariational.Vendor.Analysis.BallAverage
 public import InnerVariational.Vendor.Analysis.Cutoff
@@ -181,4 +182,7 @@ library. The headline theorems are:
 * `InnerVariational.Statements.chi_eq_indicator`;
 * `InnerVariational.Statements.laplacian_measure_eq`;
 * `InnerVariational.Statements.classical_compactness`.
+
+`InnerVariational.Sanity.model_cases` is a non-vacuity check of the definitions (model solutions),
+not a theorem of the paper.
 -/

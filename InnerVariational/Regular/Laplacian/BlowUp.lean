@@ -183,7 +183,7 @@ theorem tendsto_setIntegral_abs_chiRescale_sub [NeZero n] (h : IsVariationalSolu
             · rcases Set.mem_symmDiff.1 h'.1 with ⟨h'', -⟩ | ⟨h'', -⟩
               · exact hyE h''
               · exact hyH h''
-      · rw [indicator_of_notMem hyB, indicator_of_notMem (fun h' => hyB h'.2)]
+      · rw [indicator_of_notMem hyB, indicator_of_notMem (fun (h' : y ∈ A ∩ ball x r) => hyB h'.2)]
     have h3 : ∫ y, F (r⁻¹ • (y - x)) = (volume (A ∩ ball x r)).toReal := by
       rw [integral_congr_ae hae2, integral_indicator_one (hA.inter measurableSet_ball),
         measureReal_def]
@@ -333,7 +333,7 @@ theorem exists_tendsto_integral_inner_gradient_bump [NeZero n] (hn : 2 ≤ n)
             rw [hf0, sub_zero]
             rcases hfw01 j y with h0 | h0 <;> simp [h0]
         _ ≤ ∫ y in ball (0 : Rn n) 1, |fw j y - f₀ y| :=
-            setIntegral_mono_set hon (.of_forall fun y => abs_nonneg _) hUB.eventuallyLE
+            setIntegral_mono_set hon (.of_forall fun y => abs_nonneg _) hUB.eventuallySubset
     have hU0 : ∫ y in U, (1 : ℝ) ≤ 0 :=
       le_of_tendsto_of_tendsto' hconvU hL1' hle
     have hUvol : volume U = 0 := by
@@ -534,7 +534,7 @@ theorem eq_hausdorffN_of_absolutelyContinuous [NeZero n] (hn : 2 ≤ n)
       rw [hσBdef, Measure.setLIntegral_rnDeriv hac]
       exact ((measure_mono ball_subset_closedBall).trans_lt
         (hρ.1 _ (isCompact_closedBall c R) hRΩ)).ne
-    have hleb := (Besicovitch.vitaliFamily σB).ae_tendsto_lintegral_enorm_sub_div
+    have hleb := (Besicovitch.vitaliFamily σB).ae_tendsto_lintegral_eNorm_sub_div
       hfint.locallyIntegrable
     filter_upwards [hleb, ae_restrict_mem measurableSet_ball,
       ae_restrict_of_ae (Measure.rnDeriv_lt_top ρ σ), ae_restrict_of_ae hred,

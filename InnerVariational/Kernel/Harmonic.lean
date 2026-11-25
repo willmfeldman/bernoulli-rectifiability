@@ -16,6 +16,7 @@ public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.ContinuousFunctionalCalculus
 import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import InnerVariational.Basic.SphereIntegral
 public import InnerVariational.Defs.Calculus
 
@@ -221,9 +222,9 @@ theorem integral_comp_mul_inner_gradient (h : IsLipHarmonicPos U u) {F F' : ℝ 
   have huI : ∀ y ∈ K, u y ∈ Icc (-Mu) Mu := fun y hy =>
     abs_le.1 (by simpa only [Real.norm_eq_abs] using hMu y hy)
   have hLF : LipschitzOnWith (Real.toNNReal BF) F (Icc (-Mu) Mu) :=
-    (convex_Icc _ _).lipschitzOnWith_of_nnnorm_hasDerivWithin_le
+    (convex_Icc _ _).lipschitzOnWith_of_nnNorm_hasDerivWithin_le
       (fun t _ => (hF t).hasDerivWithinAt) (fun t ht => by
-        rw [← NNReal.coe_le_coe, coe_nnnorm, Real.coe_toNNReal']
+        rw [← NNReal.coe_le_coe, coe_nnNorm, Real.coe_toNNReal']
         exact (hBF t ht).trans (le_max_left _ _))
   have hFuL : LipschitzOnWith (Real.toNNReal BF * Lu) (fun y => F (u y)) K :=
     hLF.comp hLu huI

@@ -138,7 +138,7 @@ theorem heightH_change_of_point_le {r : ℝ} (hr : 0 < r) (hΩ : closedBall x r 
   have hup : ∫ z in ball y (3 / 4 * r) \ ball y (5 / 8 * r), u z ^ 2 ≤
       ∫ z in ball x r, u z ^ 2 :=
     setIntegral_mono_set (h.integrableOn_sq_of_closedBall hΩ)
-      (.of_forall fun z => sq_nonneg (u z)) (sdiff_subset.trans hsub2).eventuallyLE
+      (.of_forall fun z => sq_nonneg (u z)) (sdiff_subset.trans hsub2).eventuallySubset
   have hball := h.integral_ball_sq_le hQ hr hΩ
   have key : r ^ (n + 2) * (1 / 8 * (5 / 8) ^ (n + 1) * heightH u y (5 / 8 * r)) ≤
       r ^ (n + 2) * heightH u x r := by
@@ -218,7 +218,7 @@ theorem heightH_le_change_of_point (hx : x ∈ closure {y | 0 < u y}) {r : ℝ} 
   have hup : ∫ z in ball x (3 / 8 * r) \ ball x (r / 4), u z ^ 2 ≤
       ∫ z in ball y (5 / 8 * r), u z ^ 2 :=
     setIntegral_mono_set (h.integrableOn_sq_of_closedBall hcl)
-      (.of_forall fun z => sq_nonneg (u z)) (sdiff_subset.trans hsub).eventuallyLE
+      (.of_forall fun z => sq_nonneg (u z)) (sdiff_subset.trans hsub).eventuallySubset
   have hball := h.integral_ball_sq_le hQ (x := y) hρ hcl
   have hHy0 := heightH_nonneg u y hρ.le
   have hK := heightHChangeConst'_pos n Np
@@ -365,7 +365,7 @@ theorem modFrequencyN_change_of_point_le (hx : x ∈ closure {y | 0 < u y}) {r :
     rw [mem_ball] at hz ⊢; linarith [dist_triangle z y x, hσ.1]
   have hGy_le : ∫ z in ball y ρ, ‖gradient u z‖ ^ 2 ≤ Gx :=
     setIntegral_mono_set (h.integrableOn_norm_gradient_sq hQ hballσ)
-      (.of_forall fun z => sq_nonneg _) hsubσ.eventuallyLE
+      (.of_forall fun z => sq_nonneg _) hsubσ.eventuallySubset
   -- `H_x(r) ≤ K' H_y(ρ)`
   have hlowH := h.heightH_le_change_of_point hQ hx hr hΩ hZ hκ hN hy
   have hK' := heightHChangeConst'_pos n Np

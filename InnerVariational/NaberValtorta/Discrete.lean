@@ -67,7 +67,7 @@ def discreteMeasure (J : Finset ι) (c : ι → ℝ≥0∞) (x : ι → Rn n) : 
 
 theorem discreteMeasure_apply (J : Finset ι) (c : ι → ℝ≥0∞) (x : ι → Rn n) (s : Set (Rn n)) :
     discreteMeasure J c x s = ∑ j ∈ J, c j * s.indicator 1 (x j) := by
-  simp [discreteMeasure, Measure.coe_finsetSum, Measure.dirac_apply]
+  simp [discreteMeasure, Measure.dirac_apply]
 
 theorem lintegral_discreteMeasure (J : Finset ι) (c : ι → ℝ≥0∞) (x : ι → Rn n)
     (f : Rn n → ℝ≥0∞) :
@@ -288,7 +288,7 @@ theorem lintegral_jonesBetaSq_le_tsum (hn : 0 < n) (μ : Measure (Rn n)) (y : Rn
     _ ≤ ∑' k : ℕ, ∫⁻ ρ in Ioc (s / 20 ^ k / 20) (s / 20 ^ k),
           jonesBetaSq μ y ρ / ENNReal.ofReal ρ := lintegral_iUnion_le _ _
     _ ≤ ∑' k : ℕ, ENNReal.ofReal (19 * 20 ^ (n + 1)) * jonesBetaSq μ y (s / 20 ^ k) :=
-      ENNReal.tsum_le_tsum hpiece
+      tsum_le_tsum hpiece
     _ = _ := ENNReal.tsum_mul_left
 
 /-! ### Scaling and translation -/

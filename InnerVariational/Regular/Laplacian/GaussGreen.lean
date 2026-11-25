@@ -171,7 +171,7 @@ theorem hasDensity_congr_of_ae {A B : Set (Rn n)} {x : Rn n} {r : ℝ} (hr : 0 <
     have e : volume (A ∩ ball x s) = volume (B ∩ ball x s) := by
       refine measure_congr ?_
       filter_upwards [h'] with y hy
-      refine propext ⟨fun hy' => ⟨(hy (ball_subset_ball hs.2.le hy'.2)).1 hy'.1, hy'.2⟩,
+      refine ⟨fun hy' => ⟨(hy (ball_subset_ball hs.2.le hy'.2)).1 hy'.1, hy'.2⟩,
         fun hy' => ⟨(hy (ball_subset_ball hs.2.le hy'.2)).2 hy'.1, hy'.2⟩⟩
     rw [e]
   exact ⟨fun hA => hA.congr' hev, fun hB => hB.congr' hev.symm⟩
@@ -562,7 +562,7 @@ theorem eq_one_of_tendsto_integral_scaledBump {σ : Measure (Rn n)} {f : Rn n �
       hfis.sub (integrableOn_const hfin_s.ne)
     have e4 : ∫ y in closedBall x s, ‖f y - f x‖ ∂σ =
         (∫⁻ y in closedBall x s, ‖f y - f x‖ₑ ∂σ).toReal :=
-      integral_norm_eq_lintegral_enorm hdi.aestronglyMeasurable
+      integral_norm_eq_lintegral_eNorm hdi.aestronglyMeasurable
     have hle1 : |g s| ≤ (∫⁻ y in closedBall x s, ‖f y - f x‖ₑ ∂σ).toReal := by
       rw [e3, ← e4, ← Real.norm_eq_abs]
       refine norm_integral_le_of_norm_le hdi.norm (.of_forall fun y => ?_)

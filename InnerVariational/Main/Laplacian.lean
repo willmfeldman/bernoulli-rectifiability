@@ -104,7 +104,7 @@ theorem hasLocallyFinitePerimeter_inter_pos (hn : 2 ≤ n) (h : IsVariationalSol
   · have hset : (ball x r ∩ (Ω ∩ {y | 0 < u y}) : Set (Rn n)) =ᵐ[volume]
         (ball x r ∩ (Ω ∩ {y | χ y = 1}) : Set (Rn n)) := by
       filter_upwards [(ae_restrict_iff' measurableSet_ball).1 hae] with y hy
-      refine propext ⟨fun hy' => ⟨hy'.1, hy'.2.1, ?_⟩, fun hy' => ⟨hy'.1, hy'.2.1, ?_⟩⟩
+      refine ⟨fun hy' => ⟨hy'.1, hy'.2.1, ?_⟩, fun hy' => ⟨hy'.1, hy'.2.1, ?_⟩⟩
       · rw [mem_ofPred_eq, hy hy'.1, posIndicator_of_pos hy'.2.2]
       · have h1 := hy'.2.2
         rw [mem_ofPred_eq, hy hy'.1] at h1
@@ -130,7 +130,7 @@ theorem reducedBoundary_pos_ae_eq (hn : 2 ≤ n) (h : IsVariationalSolution Ω C
   obtain ⟨-, hnull, hsub⟩ := Registry.HasLocallyFinitePerimeter.rectifiable_essentialBoundary hn
     h.isOpen hEm (hasLocallyFinitePerimeter_inter_pos hn h)
   have hEE : (Ω ∩ (Ω ∩ {y | 0 < u y}) : Set (Rn n)) =ᵐ[volume] (Ω ∩ {y | 0 < u y} : Set (Rn n)) :=
-    Filter.EventuallyEq.of_eq (by rw [← inter_assoc, inter_self])
+    Filter.EventuallyEqSet.of_eq (by rw [← inter_assoc, inter_self])
   have hR : reducedBoundary Ω (Ω ∩ {y | 0 < u y}) = reducedBoundary Ω {y | 0 < u y} :=
     Subset.antisymm (reducedBoundary_subset_of_ae_eq h.isOpen.measurableSet hEE)
       (reducedBoundary_subset_of_ae_eq h.isOpen.measurableSet hEE.symm)
@@ -236,7 +236,7 @@ theorem hasDistribLaplacianOn_laplacianMeasure [NeZero n] (hn : 2 ≤ n)
     refine Measure.restrict_congr_set ?_
     have hA' := reducedBoundary_pos_ae_eq hn h'
     rw [inter_essentialBoundary_inter_pos hΩ'o h.isOpen sdiff_subset] at hA'
-    refine hA'.trans (EventuallyEq.trans ?_ (reducedBoundary_pos_ae_eq hn h).symm)
+    refine hA'.trans (EventuallyEqSet.trans ?_ (reducedBoundary_pos_ae_eq hn h).symm)
     have hnull := hausdorffN_sigmaH_inter_essentialBoundary_eq_zero hn h
     set B := essentialBoundary (Ω ∩ {y | 0 < u y})
     have hsub1 : Ω' ∩ B ⊆ Ω ∩ B := fun y hy => ⟨hy.1.1, hy.2⟩

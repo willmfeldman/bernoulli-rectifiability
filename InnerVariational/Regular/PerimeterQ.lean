@@ -361,7 +361,7 @@ theorem hasLocallyFinitePerimeter_pos (hn : 2 ≤ n) (hQ : QBounds Ω Q L c C')
   have hset : (Ω ∩ {y | 0 < u y} : Set (Rn n)) =ᵐ[volume] (Ω ∩ {y | χ y = 1} : Set (Rn n)) := by
     rw [ae_restrict_iff' h.isOpen.measurableSet] at hae
     filter_upwards [hae] with y hy
-    refine propext ⟨fun hy' => ?_, fun hy' => ?_⟩
+    refine ⟨fun hy' => ?_, fun hy' => ?_⟩
     · have := hy hy'.1
       rw [posIndicator_of_pos hy'.2] at this
       exact ⟨hy'.1, this⟩

@@ -6,8 +6,9 @@
 # is complete, on the root toolchain, trusted-only by default, with a Mathlib-only Vocabulary.lean,
 # a Challenge.lean importing only Mathlib, and no Statement.lean; config theorem names and permitted
 # axioms agree
-# with the manifest; every target's challenge theorem is listed; the pinned Comparator tool
-# revisions agree with scripts/release-comparator.sh. Each project dependency's version is its
+# with the manifest; every target's challenge theorem is listed, and each workspace lists its
+# targets' challenge theorems in manifest order; the comparator engine is the toolchain's
+# `lake comparator`, with no pinned tool revisions. Each project dependency's version is its
 # lakefile rev and its commit is the one locked in lake-manifest.json; project.mathlib and
 # external_challenges.mathlib equal the lakefile's Mathlib rev, which is the lockfile's Mathlib
 # inputRev; every workspace's lake-manifest.json locks exactly the root manifest's package revisions.
@@ -67,9 +68,9 @@ failures << 'lakefile.toml has no Mathlib rev' unless lakefile_mathlib
 # Targets.
 targets.each do |t|
   id = t.fetch('id')
-  # Sanity-check targets are certified by their challenge workspace alone (no library name).
-  required = %w[title kind challenge challenge_theorem source statement]
-  required += %w[lean_name lean_file] unless t['kind'] == 'sanity-check'
+  # Sanity-check targets (non-vacuity checks) are library theorems with no challenge workspace.
+  required = %w[title kind lean_name lean_file source statement]
+  required += %w[challenge challenge_theorem] unless t['kind'] == 'sanity-check'
   required.each do |k|
     failures << "#{id}: missing #{k}" unless t[k].is_a?(String) && !t[k].strip.empty?
   end
@@ -77,9 +78,7 @@ targets.each do |t|
     failures << "#{id}: invalid Lean name #{name.inspect}" unless name.match?(LEAN_NAME)
   end
   file = t['lean_file'].to_s
-  if t['kind'] == 'sanity-check' && t['lean_name'].nil?
-    # nothing to resolve in the library
-  elsif !File.file?(file)
+  if !File.file?(file)
     failures << "#{id}: lean_file #{file} does not exist"
   else
     # Declarations are written inside their namespace, so match the last name component.
@@ -152,20 +151,27 @@ entries.each do |entry|
 end
 
 challenge_theorems = entries.flat_map { |e| e.fetch('theorem_names').map { |n| [e.fetch('path'), n] } }.sort
-target_theorems = targets.map { |t| [t['challenge'], t['challenge_theorem']] }.sort
+target_theorems = targets.select { |t| t['challenge'] }.map { |t| [t['challenge'], t['challenge_theorem']] }.sort
 unless challenge_theorems == target_theorems
   failures << "challenge theorems differ from the targets' challenge_theorem fields: " \
               "#{(challenge_theorems - target_theorems).inspect} without a target, " \
               "#{(target_theorems - challenge_theorems).inspect} not in any config"
 end
 
-driver = File.read('scripts/release-comparator.sh')
-{ 'comparator_revision' => 'COMPARATOR_REV',
-  'lean4export_revision' => 'LEAN4EXPORT_REV',
-  'landrun_revision' => 'LANDRUN_REV' }.each do |key, var|
-  pinned = driver[/^#{var}=(\h+)$/, 1]
-  failures << "#{key} #{external[key].inspect} differs from #{var} in scripts/release-comparator.sh" \
-    unless pinned && external[key] == pinned
+# Several targets may share one workspace: each workspace's theorem_names are its targets'
+# challenge theorems in manifest order.
+targets.select { |t| t['challenge'] }.group_by { |t| t['challenge'] }.each do |path, ts|
+  entry = entries.find { |e| e['path'] == path }
+  next unless entry
+  failures << "#{path}: theorem_names are not its targets' challenge theorems in manifest order" \
+    unless entry.fetch('theorem_names') == ts.map { |t| t['challenge_theorem'] }
+end
+
+# The comparator engine is the toolchain's `lake comparator` (no pinned tool revisions).
+failures << "comparator engine #{external['engine'].inspect} is not \"lake comparator\"" \
+  unless external['engine'] == 'lake comparator'
+%w[comparator_revision lean4export_revision landrun_revision].each do |key|
+  failures << "#{key} is obsolete (the engine is lake comparator); remove it" if external.key?(key)
 end
 
 abort failures.join("\n") unless failures.empty?

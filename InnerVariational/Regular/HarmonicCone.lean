@@ -18,6 +18,7 @@ import Mathlib.Tactic.ContinuousFunctionalCalculus
 import Mathlib.Algebra.Order.Ring.Star
 import InnerVariational.Kernel.IBP
 import InnerVariational.Basic.SphereIntegral
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import GMTFoundations.Defs.Setup
 
 /-!
@@ -517,7 +518,7 @@ theorem eq_zero_of_inner_eq_zero {e : Rn n} (he : ‖e‖ = 1) {u₀ : Rn n → 
   have hG₀z₁ : G₀ z₁ ≠ 0 := by
     simp only [hG₀def, hz₁e, hz₁', add_sub_cancel_left, hdc1, ← hs₀, hη1, one_mul]
     exact hpos.ne'
-  have := hG₀c.integral_pos_of_hasCompactSupport_nonneg_nonzero (μ := volume) hG₀cs hG₀nn hG₀z₁
+  have := hG₀c.integral_pos_of_hasCompactSupport_nonneg_ne_zero (μ := volume) hG₀cs hG₀nn hG₀z₁
   rw [hint0] at this
   exact lt_irrefl 0 this
 

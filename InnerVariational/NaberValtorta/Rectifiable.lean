@@ -193,7 +193,7 @@ theorem setLIntegral_jonesBetaSq_le (hn : 2 ≤ n) {CJ : ℝ} (J : JonesData n C
         ∫⁻ w, Φ k (z, w) ∂ν := by
     intro z hz
     refine (lintegral_jonesBetaSq_le_tsum hn0 ν z hτ).trans
-      (mul_le_mul_right (ENNReal.tsum_le_tsum fun k => ?_) _)
+      (mul_le_mul_right (tsum_le_tsum fun k => ?_) _)
     refine (J.jones ν hνfin hνS z (hTS hz.1) (τ / 20 ^ k) (ha0 k) (by rw [ht]; exact (ha0 k).le)
       ((haτ k).trans hτR)).trans ?_
     simp_rw [hΦball]
@@ -354,8 +354,8 @@ theorem hausdorffN_le_and_rectifiable_of_frequency_lt (hn : 2 ≤ n) (CJ : ℝ) 
       (measure_mono inter_subset_left).trans_lt (htot.trans_lt ENNReal.ofReal_lt_top)
     have hTloc : ∀ (w : Rn n) (ρ : ℝ), 0 < ρ →
         hausdorffN n (n - 1) (T ∩ ball w ρ) ≤ ENNReal.ofReal (CH * ρ ^ (n - 1)) :=
-      fun w ρ hρ => (measure_mono (fun z hz => ⟨hz.1.1, hz.2⟩ :
-        T ∩ ball w ρ ⊆ J.S ∩ ball x r ∩ ball w ρ)).trans (hloc w ρ hρ)
+      fun w ρ hρ => (measure_mono (show T ∩ ball w ρ ⊆ J.S ∩ ball x r ∩ ball w ρ from
+        fun z hz => ⟨hz.1.1, hz.2⟩)).trans (hloc w ρ hρ)
     refine h6 p (r / 2) (by positivity) T hTm hTsub hTfin hTloc fun y τ hτ hyτ => ?_
     have hτr : τ ≤ r := by
       have := le_of_ball_subset_ball hn0 hτ hyτ

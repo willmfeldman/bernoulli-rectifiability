@@ -18,6 +18,7 @@ import InnerVariational.Kernel.Energy
 public import InnerVariational.Basic.SphereIntegral
 import InnerVariational.Basic.Polar
 import InnerVariational.Basic.LipschitzFTC
+import Mathlib.Analysis.Calculus.Deriv.Inv
 
 /-!
 # The monotonicity formula with a Lipschitz coefficient

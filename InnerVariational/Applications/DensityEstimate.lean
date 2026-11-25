@@ -86,7 +86,7 @@ theorem setIntegral_energy_le {Ω : Set (Rn n)} (h : IsVariationalSolution Ω C 
               · rw [posIndicator_of_pos hpos, indicator_of_mem (show y ∈ S from ⟨hy, hpos⟩)]
                 rfl
               · rw [posIndicator_of_nonpos (not_lt.1 hpos),
-                  indicator_of_notMem (fun h' => hpos h'.2)]
+                  indicator_of_notMem (fun (h' : y ∈ S) => hpos h'.2)]
             exact (Measurable.aestronglyMeasurable
               (measurable_one.indicator hSo.measurableSet)).congr hae
           · have h1 := hpt y hy

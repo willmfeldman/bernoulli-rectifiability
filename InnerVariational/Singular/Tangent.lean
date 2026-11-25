@@ -184,7 +184,7 @@ theorem integral_hyperplane_pos (hn : 2 ≤ n) {ν p : Rn n} (hν : ‖ν‖ = 1
     funext z
     rw [zero_add, ← hz₀, ← map_sub, LinearIsometry.norm_map]
   rw [hψ]
-  refine Continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero (x := z₀) (by fun_prop)
+  refine Continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero (x := z₀) (by fun_prop)
     ?_ (fun z => le_max_left _ _) ?_
   · refine HasCompactSupport.intro (isCompact_closedBall z₀ τ) fun z hz => ?_
     rw [mem_closedBall, dist_eq_norm, not_le] at hz

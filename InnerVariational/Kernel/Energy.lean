@@ -14,6 +14,7 @@ import Mathlib.Tactic.ContinuousFunctionalCalculus
 import Mathlib.Algebra.Ring.IsFormallyReal
 import Mathlib.Algebra.Order.Ring.Star
 import InnerVariational.Kernel.IBP
+import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-!
 # The energy identity on spheres, (3.8)

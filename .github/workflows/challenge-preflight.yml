@@ -18,10 +18,9 @@ jobs:
       matrix:
         include:
           # PARAM: one line per submitted workspace; `id` is exactly 12 lowercase letters/digits.
-          - { workspace: main-theorem, id: maintheorem1 }
-          - { workspace: classical-compactness, id: classicalcmp }
-          - { workspace: sigma-h, id: sigmahentry1 }
-          - { workspace: lipschitz-q, id: lipschitzq01 }
+          # PARAM: project_path is "" (the repository root) for a workspace without its own lakefile.
+          - { workspace: paper-results, id: paperresults }
+          - { workspace: extensions, id: extensions01 }
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@65f0154ed776cd26c224254aa57b379137f28b0d
     with:
       repository: ${{ github.repository }}
